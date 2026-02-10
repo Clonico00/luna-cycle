@@ -1,0 +1,18 @@
+[**Luna Cycle — Documentación API**](../../../README.md)
+
+***
+
+[Luna Cycle — Documentación API](../../../README.md) / [lib/constants](../README.md) / PHASES
+
+# Variable: PHASES
+
+> `const` **PHASES**: `Record`\<[`CyclePhase`](../../../types/type-aliases/CyclePhase.md), [`PhaseInfo`](../../../types/interfaces/PhaseInfo.md)\>
+
+Defined in: lib/constants.ts:21
+
+Complete phase configuration keyed by [CyclePhase](../../../types/type-aliases/CyclePhase.md).
+
+Colours follow the design-system in `globals.css`.
+`dayRange` is indicative (28-day default); actual boundaries
+are computed dynamically by getPhaseForDay.
+All human-facing strings are in **Spanish**.

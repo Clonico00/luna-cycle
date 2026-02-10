@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/* ============================================
+   Luna Cycle — Global Styles & Theme
+   Dark-first lunar design system
+   ============================================ */
+
+@theme inline {
+  /* Base night sky */
+  --color-luna-bg: #0F0A1A;
+  --color-luna-surface: #1A1128;
+  --color-luna-surface-light: #251A38;
+  --color-luna-border: #2E1F4A;
+
+  /* Text */
+  --color-luna-text: #E8E0F0;
+  --color-luna-text-muted: #9B8FB8;
+  --color-luna-text-dim: #6B5F82;
+
+  /* Menstrual — New Moon */
+  --color-phase-menstrual: #8B1A4A;
+  --color-phase-menstrual-light: #B8366E;
+  --color-phase-menstrual-dark: #2D0A1E;
+
+  /* Follicular — Waxing */
+  --color-phase-follicular: #4A90D9;
+  --color-phase-follicular-light: #6BA8E8;
+  --color-phase-follicular-dark: #1A2B4A;
+
+  /* Ovulation — Full Moon */
+  --color-phase-ovulation: #F5C842;
+  --color-phase-ovulation-light: #FFD966;
+  --color-phase-ovulation-dark: #D4A017;
+
+  /* Luteal — Waning */
+  --color-phase-luteal: #7B4B94;
+  --color-phase-luteal-light: #9B6BB4;
+  --color-phase-luteal-dark: #2E1A47;
+
+  /* Glow effects */
+  --color-glow-gold: rgba(245, 200, 66, 0.3);
+  --color-glow-purple: rgba(123, 75, 148, 0.3);
+  --color-glow-blue: rgba(74, 144, 217, 0.3);
+  --color-glow-red: rgba(139, 26, 74, 0.3);
+
+  /* Fonts */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Code', 'Fira Code', ui-monospace, monospace;
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-luna-bg);
+  color: var(--color-luna-text);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Subtle star-field background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.15), transparent),
+    radial-gradient(1px 1px at 40% 70%, rgba(255, 255, 255, 0.1), transparent),
+    radial-gradient(1px 1px at 60% 20%, rgba(255, 255, 255, 0.12), transparent),
+    radial-gradient(1px 1px at 80% 50%, rgba(255, 255, 255, 0.08), transparent),
+    radial-gradient(1.5px 1.5px at 10% 80%, rgba(255, 255, 255, 0.18), transparent),
+    radial-gradient(1px 1px at 70% 90%, rgba(255, 255, 255, 0.06), transparent),
+    radial-gradient(1.5px 1.5px at 90% 10%, rgba(255, 255, 255, 0.14), transparent),
+    radial-gradient(1px 1px at 50% 50%, rgba(255, 255, 255, 0.1), transparent),
+    radial-gradient(1px 1px at 30% 60%, rgba(255, 255, 255, 0.07), transparent),
+    radial-gradient(1.5px 1.5px at 85% 35%, rgba(255, 255, 255, 0.11), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================
+   Scrollbar
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-luna-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-luna-border);
+  border-radius: 3px;
+}
+
+/* ============================================
+   Custom Animations
+   ============================================ */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.02); opacity: 1; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-orbit {
+  animation: orbit 20s linear infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* ============================================
+   Glass Morphism
+   ============================================ */
+.glass {
+  background: rgba(26, 17, 40, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-light {
+  background: rgba(37, 26, 56, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ============================================
+   Phase Gradients
+   ============================================ */
+.gradient-menstrual {
+  background: linear-gradient(135deg, #8B1A4A, #2D0A1E);
+}
+
+.gradient-follicular {
+  background: linear-gradient(135deg, #4A90D9, #1A2B4A);
+}
+
+.gradient-ovulation {
+  background: linear-gradient(135deg, #F5C842, #D4A017);
+}
+
+.gradient-luteal {
+  background: linear-gradient(135deg, #7B4B94, #2E1A47);
+}
+
+/* ============================================
+   Selection
+   ============================================ */
+::selection {
+  background: rgba(123, 75, 148, 0.4);
+  color: #F5C842;
+}

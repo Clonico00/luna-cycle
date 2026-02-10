@@ -1,0 +1,29 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": [
+    "src/types/index.ts",
+    "src/lib/constants.ts",
+    "src/lib/cycle-engine.ts",
+    "src/lib/supabase/client.ts",
+    "src/lib/supabase/server.ts",
+    "src/hooks/useDayLog.ts",
+    "src/context/UserContext.tsx",
+    "src/components/BottomNav.tsx",
+    "src/components/CycleCalendar.tsx",
+    "src/components/MoonOrb.tsx",
+    "src/components/PhaseCard.tsx",
+    "src/components/PhaseRing.tsx",
+    "src/components/SymptomLogger.tsx"
+  ],
+  "out": "docs",
+  "plugin": ["typedoc-plugin-markdown"],
+  "tsconfig": "tsconfig.json",
+  "name": "Luna Cycle — Documentación API",
+  "readme": "none",
+  "exclude": ["**/__tests__/**", "**/node_modules/**"],
+  "excludePrivate": true,
+  "excludeProtected": true,
+  "githubPages": false,
+  "hideGenerator": true,
+  "categorizeByGroup": false
+}

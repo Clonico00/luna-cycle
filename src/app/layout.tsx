@@ -1,0 +1,47 @@
+import type { Metadata, Viewport } from 'next';
+import './globals.css';
+import { UserProvider } from '@/context/UserContext';
+import BottomNav from '@/components/BottomNav';
+
+export const metadata: Metadata = {
+  title: 'Luna Cycle — Tu ciclo, tu poder',
+  description:
+    'Sigue tu ciclo menstrual con la metáfora de las fases lunares. Intuitiva, hermosa y empoderante.',
+  manifest: '/manifest.json',
+  icons: {
+    icon: '/favicon.ico',
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#0F0A1A',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="es">
+      <body className="antialiased">
+        <UserProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:absolute focus:z-100 focus:top-4 focus:left-4 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-phase-luteal focus:text-white focus:text-sm"
+          >
+            Saltar al contenido
+          </a>
+          <main id="main-content" className="relative z-10 min-h-dvh pb-20">
+            {children}
+          </main>
+          <BottomNav />
+        </UserProvider>
+      </body>
+    </html>
+  );
+}
