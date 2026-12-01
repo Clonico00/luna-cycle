@@ -4,6 +4,12 @@
 
 Una aplicación intuitiva y hermosa que redefine cómo las mujeres experimentan su ciclo menstrual, usando las fases de la luna como metáfora visual.
 
+**[🔗 Ver la demo en vivo](https://luna-cycle-pi.vercel.app)** · Funciona con datos de ejemplo, sin necesidad de registrarse.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/46382f54-5151-4f5a-addd-a19bbe934c3c" alt="Pantalla principal de Luna Cycle con el orbe lunar" width="720" />
+</p>
+
 ## ✨ Features
 
 - **Orbe Lunar Interactivo** — Visualización circular animada que muestra tu ciclo como fases de la luna
@@ -68,6 +74,10 @@ npm run dev
 | Folicular | `#4A90D9` | 🌒 Luna Creciente — Primavera Interior |
 | Ovulación | `#F5C842` | 🌕 Luna Llena — Verano Interior |
 | Lútea | `#7B4B94` | 🌘 Luna Menguante — Otoño Interior |
+
+## 👤 Autor
+
+Desarrollado por **Javier Martínez García** · [LinkedIn](https://www.linkedin.com/in/javier-martinez-garcia-dev)
 
 ## 📄 License
 
