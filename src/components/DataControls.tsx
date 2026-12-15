@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { useUser } from '@/context/UserContext';
 import { buildExport } from '@/lib/export-data';
+import { clearLockConfig } from '@/lib/app-lock';
 import { TOUR_START_EVENT, TOUR_STORAGE_KEY } from '@/components/GuidedTour';
 
 const CONFIRM_WORD = 'BORRAR';
@@ -68,6 +69,7 @@ export default function DataControls() {
       const res = await fetch('/api/account', { method: 'DELETE' });
       if (!res.ok) throw new Error('delete_failed');
       await signOut();
+      clearLockConfig();
       router.push('/');
     } catch {
       setMessage('No se pudo borrar la cuenta. Inténtalo de nuevo.');

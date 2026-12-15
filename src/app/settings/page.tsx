@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { cycleSettingsSchema } from '@/lib/validation';
 import PushToggle from '@/components/PushToggle';
 import DataControls from '@/components/DataControls';
+import AppLockSettings from '@/components/AppLockSettings';
 import Link from 'next/link';
 
 export default function SettingsPage() {
@@ -153,6 +154,7 @@ export default function SettingsPage() {
         </div>
 
         {user && <PushToggle />}
+        {user && <AppLockSettings />}
         <DataControls />
         <Link
           href="/privacy"
