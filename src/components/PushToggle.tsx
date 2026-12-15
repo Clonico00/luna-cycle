@@ -100,7 +100,7 @@ export default function PushToggle() {
   };
 
   return (
-    <div className="glass rounded-3xl p-5 mb-6">
+    <div data-tour="push" className="glass rounded-3xl p-5 mb-6">
       <div className="flex items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-semibold text-luna-text">🔔 Avisos</h3>

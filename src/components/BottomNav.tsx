@@ -40,6 +40,7 @@ export default function BottomNav() {
 
   return (
     <nav
+      data-tour="nav"
       className="fixed bottom-0 left-0 right-0 z-50 glass"
       role="navigation"
       aria-label="Navegación principal"

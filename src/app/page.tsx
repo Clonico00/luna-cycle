@@ -7,7 +7,6 @@ import MoonOrb from '@/components/MoonOrb';
 import PhaseCard from '@/components/PhaseCard';
 import PeriodQuickAction from '@/components/PeriodQuickAction';
 import Welcome from '@/components/Welcome';
-import WelcomeTour from '@/components/WelcomeTour';
 import InstallHint from '@/components/InstallHint';
 import { useUser } from '@/context/UserContext';
 import { calculatePrediction, formatDateEs } from '@/lib/cycle-engine';
@@ -65,7 +64,6 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col items-center px-4 pt-8 max-w-lg mx-auto">
-      {user?.onboardingCompleted && <WelcomeTour />}
       {user && <InstallHint />}
       {/* Header */}
       <motion.div
@@ -82,6 +80,7 @@ export default function HomePage() {
 
       {/* Moon Orb */}
       <motion.div
+        data-tour="moon"
         className="my-6"
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -115,6 +114,7 @@ export default function HomePage() {
 
       {/* Quick stats */}
       <motion.div
+        data-tour="stats"
         className="grid grid-cols-3 gap-3 w-full mb-6"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { useUser } from '@/context/UserContext';
 import { buildExport } from '@/lib/export-data';
-import { TOUR_STORAGE_KEY } from '@/components/WelcomeTour';
+import { TOUR_START_EVENT, TOUR_STORAGE_KEY } from '@/components/GuidedTour';
 
 const CONFIRM_WORD = 'BORRAR';
 
@@ -26,6 +26,7 @@ export default function DataControls() {
       /* ignore */
     }
     router.push('/');
+    window.dispatchEvent(new Event(TOUR_START_EVENT));
   };
 
   const exportData = async () => {
@@ -83,7 +84,7 @@ export default function DataControls() {
         onClick={replayTour}
         className="w-full py-2.5 rounded-xl text-sm text-luna-text-muted border border-luna-border"
       >
-        Ver el tutorial otra vez
+        Repetir la visita guiada
       </button>
       <button
         type="button"

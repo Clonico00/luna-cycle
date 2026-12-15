@@ -114,7 +114,7 @@ export default function InsightsPage() {
 
       <motion.div variants={container} initial="hidden" animate="show" className="space-y-5">
         {/* Phase Ring */}
-        <motion.div variants={item} className="flex justify-center">
+        <motion.div variants={item} data-tour="phase-ring" className="flex justify-center">
           <PhaseRing currentPhase={prediction.currentPhase} />
         </motion.div>
 

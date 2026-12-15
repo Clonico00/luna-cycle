@@ -37,7 +37,7 @@ export default function PeriodQuickAction() {
   };
 
   return (
-    <div className="w-full glass rounded-3xl p-5 mb-6" aria-live="polite">
+    <div data-tour="period" className="w-full glass rounded-3xl p-5 mb-6" aria-live="polite">
       <h3 className="text-xs font-semibold text-luna-text-dim uppercase tracking-wider mb-3">
         Mi periodo
       </h3>

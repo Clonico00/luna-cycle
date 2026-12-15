@@ -4,6 +4,7 @@ import { UserProvider } from '@/context/UserContext';
 import BottomNav from '@/components/BottomNav';
 import ServiceWorkerRegister from '@/components/ServiceWorkerRegister';
 import PhaseTheme from '@/components/PhaseTheme';
+import GuidedTour from '@/components/GuidedTour';
 
 export const metadata: Metadata = {
   title: 'Lunara — Tu ciclo, en sintonía con la luna',
@@ -48,6 +49,7 @@ export default function RootLayout({
             {children}
           </main>
           <BottomNav />
+          <GuidedTour />
         </UserProvider>
       </body>
     </html>
