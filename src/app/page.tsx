@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import MoonOrb from '@/components/MoonOrb';
 import PhaseCard from '@/components/PhaseCard';
+import PeriodQuickAction from '@/components/PeriodQuickAction';
 import { useUser } from '@/context/UserContext';
 import { calculatePrediction, formatDateEs } from '@/lib/cycle-engine';
 import {
@@ -158,6 +159,8 @@ export default function HomePage() {
           ))}
         </div>
       </motion.div>
+
+      <PeriodQuickAction />
 
       {/* Upcoming events */}
       <motion.div

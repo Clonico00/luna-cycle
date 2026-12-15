@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { UserProvider } from '@/context/UserContext';
 import BottomNav from '@/components/BottomNav';
+import ServiceWorkerRegister from '@/components/ServiceWorkerRegister';
 
 export const metadata: Metadata = {
   title: 'Luna Cycle — Tu ciclo, tu poder',
@@ -35,6 +36,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body className="antialiased">
+        <ServiceWorkerRegister />
         <UserProvider>
           <a
             href="#main-content"

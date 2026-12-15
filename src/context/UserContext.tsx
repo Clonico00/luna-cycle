@@ -21,6 +21,7 @@ import { createContext, useContext, useEffect, useState, useRef, ReactNode } fro
 import { createClient } from '@/lib/supabase/client';
 import { UserProfile, OnboardingData } from '@/types';
 import { mapProfileRow, ProfileRow } from '@/lib/mappers';
+import { averageCycleLength } from '@/lib/cycle-history';
 
 export interface UserContextType {
   user: UserProfile | null;
@@ -30,6 +31,8 @@ export interface UserContextType {
   signOut: () => Promise<void>;
   updateProfile: (data: Partial<UserProfile>) => Promise<void>;
   completeOnboarding: (data: OnboardingData) => Promise<void>;
+  /** Register a period start (ISO date) and refresh the predictions. */
+  startPeriod: (date: string) => Promise<boolean>;
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
@@ -179,9 +182,71 @@ export function UserProvider({ children }: { children: ReactNode }) {
     setError(null);
   };
 
+  const startPeriod = async (date: string): Promise<boolean> => {
+    if (!user) return false;
+
+    const { data: rows, error: fetchError } = await supabase
+      .from('cycle_records')
+      .select('start_date')
+      .eq('user_id', user.id);
+
+    if (fetchError) {
+      console.error('Error fetching cycle history:', fetchError.message);
+      setError('No se pudo guardar tu periodo.');
+      return false;
+    }
+
+    const starts = (rows ?? []).map((r) => r.start_date as string);
+
+    if (!starts.includes(date)) {
+      const { error: insertError } = await supabase.from('cycle_records').insert({
+        user_id: user.id,
+        start_date: date,
+        period_length: user.averagePeriodLength,
+      });
+      if (insertError) {
+        console.error('Error saving period start:', insertError.message);
+        setError('No se pudo guardar tu periodo.');
+        return false;
+      }
+      starts.push(date);
+    }
+
+    // Onboarding stores the first period only on the profile, so include it.
+    const allStarts = user.lastPeriodStart ? [...starts, user.lastPeriodStart] : starts;
+    const latestStart = [...allStarts].sort().at(-1) ?? date;
+    const newAverage = averageCycleLength(allStarts, user.averageCycleLength);
+
+    const { error: updateError } = await supabase
+      .from('profiles')
+      .update({ last_period_start: latestStart, average_cycle_length: newAverage })
+      .eq('id', user.id);
+
+    if (updateError) {
+      console.error('Error updating profile after period start:', updateError.message);
+      setError('No se pudo actualizar tu ciclo.');
+      return false;
+    }
+
+    setUser((prev) =>
+      prev ? { ...prev, lastPeriodStart: latestStart, averageCycleLength: newAverage } : null,
+    );
+    setError(null);
+    return true;
+  };
+
   return (
     <UserContext.Provider
-      value={{ user, loading, error, signInWithEmail, signOut, updateProfile, completeOnboarding }}
+      value={{
+        user,
+        loading,
+        error,
+        signInWithEmail,
+        signOut,
+        updateProfile,
+        completeOnboarding,
+        startPeriod,
+      }}
     >
       {children}
     </UserContext.Provider>
