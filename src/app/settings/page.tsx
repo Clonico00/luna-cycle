@@ -6,6 +6,8 @@ import { useUser } from '@/context/UserContext';
 import { useRouter } from 'next/navigation';
 import { cycleSettingsSchema } from '@/lib/validation';
 import PushToggle from '@/components/PushToggle';
+import DataControls from '@/components/DataControls';
+import Link from 'next/link';
 
 export default function SettingsPage() {
   const { user, updateProfile, signOut } = useUser();
@@ -151,6 +153,13 @@ export default function SettingsPage() {
         </div>
 
         {user && <PushToggle />}
+        <DataControls />
+        <Link
+          href="/privacy"
+          className="block text-center text-xs text-luna-text-dim underline mb-6"
+        >
+          Privacidad
+        </Link>
 
         {/* Sign out */}
         {user && (

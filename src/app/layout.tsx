@@ -6,7 +6,7 @@ import ServiceWorkerRegister from '@/components/ServiceWorkerRegister';
 import PhaseTheme from '@/components/PhaseTheme';
 
 export const metadata: Metadata = {
-  title: 'Luna Cycle — Tu ciclo, tu poder',
+  title: 'Lunara — Tu ciclo, en sintonía con la luna',
   description:
     'Sigue tu ciclo menstrual con la metáfora de las fases lunares. Intuitiva, hermosa y empoderante.',
   manifest: '/manifest.json',
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: 'Luna',
+    title: 'Lunara',
     statusBarStyle: 'black-translucent',
   },
 };
@@ -25,8 +25,6 @@ export const viewport: Viewport = {
   themeColor: '#0F0A1A',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export default function RootLayout({

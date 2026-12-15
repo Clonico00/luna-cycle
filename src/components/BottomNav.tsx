@@ -14,6 +14,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
+import { useUser } from '@/context/UserContext';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Luna', icon: '🌙' },
@@ -25,9 +26,15 @@ const NAV_ITEMS = [
 
 export default function BottomNav() {
   const pathname = usePathname();
+  const { user, loading } = useUser();
 
-  // Don't show nav on auth or onboarding pages
-  if (pathname.startsWith('/auth') || pathname.startsWith('/onboarding')) {
+  // No nav on auth, onboarding, privacy, or for signed-out visitors
+  if (
+    pathname.startsWith('/auth') ||
+    pathname.startsWith('/onboarding') ||
+    pathname.startsWith('/privacy') ||
+    (!loading && !user)
+  ) {
     return null;
   }
 

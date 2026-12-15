@@ -7,6 +7,7 @@ import { useUser } from '@/context/UserContext';
 import { OnboardingData } from '@/types';
 import { DEFAULT_CYCLE_LENGTH, DEFAULT_PERIOD_LENGTH } from '@/lib/constants';
 import { onboardingSchema } from '@/lib/validation';
+import { formatDateEs, todayISO } from '@/lib/cycle-engine';
 
 const STEPS = ['name', 'cycle', 'period', 'lastPeriod', 'complete'] as const;
 type Step = (typeof STEPS)[number];
@@ -93,7 +94,7 @@ export default function OnboardingPage() {
             >
               <div className="text-center mb-6">
                 <span className="text-4xl mb-3 block">🌙</span>
-                <h2 className="text-xl font-bold text-luna-text">Bienvenida a Luna Cycle</h2>
+                <h2 className="text-xl font-bold text-luna-text">Bienvenida a Lunara</h2>
                 <p className="text-sm text-luna-text-muted mt-1">¿Cómo te llamas?</p>
               </div>
               <input
@@ -276,6 +277,7 @@ export default function OnboardingPage() {
               <input
                 type="date"
                 value={data.lastPeriodStart}
+                max={todayISO()}
                 onChange={(e) => setData({ ...data, lastPeriodStart: e.target.value })}
                 className="w-full bg-luna-surface/50 border border-luna-border rounded-xl px-4 py-3 text-sm text-luna-text focus:outline-none focus:border-phase-luteal/50 transition-colors mb-4 scheme-dark"
               />
@@ -330,7 +332,7 @@ export default function OnboardingPage() {
                 </div>
                 <div className="flex justify-between text-xs px-2">
                   <span className="text-luna-text-dim">Último periodo</span>
-                  <span className="text-luna-text">{data.lastPeriodStart}</span>
+                  <span className="text-luna-text">{formatDateEs(data.lastPeriodStart)}</span>
                 </div>
               </div>
 

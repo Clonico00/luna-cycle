@@ -55,7 +55,7 @@ export default function LoginPage() {
           >
             🌙
           </motion.div>
-          <h1 className="text-3xl font-bold text-luna-text">Luna Cycle</h1>
+          <h1 className="text-3xl font-bold text-luna-text">Lunara</h1>
           <p className="text-sm text-luna-text-muted mt-2">Tu ciclo, tu poder</p>
         </div>
 

@@ -6,6 +6,9 @@ import { useRouter } from 'next/navigation';
 import MoonOrb from '@/components/MoonOrb';
 import PhaseCard from '@/components/PhaseCard';
 import PeriodQuickAction from '@/components/PeriodQuickAction';
+import Welcome from '@/components/Welcome';
+import WelcomeTour from '@/components/WelcomeTour';
+import InstallHint from '@/components/InstallHint';
 import { useUser } from '@/context/UserContext';
 import { calculatePrediction, formatDateEs } from '@/lib/cycle-engine';
 import {
@@ -41,6 +44,9 @@ export default function HomePage() {
     }
   }, [loading, user, router]);
 
+  // Signed-out visitors see the landing page, not the app
+  if (!loading && !user) return <Welcome />;
+
   // Show loading state until client-side prediction is ready
   if (!prediction || !phaseInfo) {
     return (
@@ -59,6 +65,8 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col items-center px-4 pt-8 max-w-lg mx-auto">
+      {user?.onboardingCompleted && <WelcomeTour />}
+      {user && <InstallHint />}
       {/* Header */}
       <motion.div
         className="text-center mb-2"
@@ -66,7 +74,7 @@ export default function HomePage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <h1 className="text-2xl font-bold text-luna-text">Luna Cycle</h1>
+        <h1 className="text-2xl font-bold text-luna-text">Lunara</h1>
         <p className="text-sm text-luna-text-muted mt-1">
           {user ? `Hola, ${user.name} ✨` : 'Tu ciclo, tu poder ✨'}
         </p>

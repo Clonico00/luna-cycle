@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Configuración — Luna Cycle',
+  title: 'Configuración — Lunara',
   description: 'Configura tu perfil y ajustes del ciclo menstrual.',
 };
 

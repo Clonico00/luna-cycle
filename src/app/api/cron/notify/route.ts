@@ -61,7 +61,7 @@ export async function GET(request: Request) {
     const profile = profileById.get(sub.user_id);
     if (!profile) continue;
     const message = isTest
-      ? { title: '🌙 Luna Cycle', body: 'Notificación de prueba: los avisos funcionan.', url: '/' }
+      ? { title: '🌙 Lunara', body: 'Notificación de prueba: los avisos funcionan.', url: '/' }
       : buildNotification(profile.last_period_start, profile.average_cycle_length, today);
     if (!message) continue;
 

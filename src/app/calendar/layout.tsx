@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Calendario — Luna Cycle',
+  title: 'Calendario — Lunara',
   description: 'Visualiza tus fases del ciclo y predicciones en el calendario.',
 };
 
