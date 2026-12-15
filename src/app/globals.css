@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* ============================================
    Luna Cycle — Global Styles & Theme
@@ -7,35 +7,35 @@
 
 @theme inline {
   /* Base night sky */
-  --color-luna-bg: #0F0A1A;
-  --color-luna-surface: #1A1128;
-  --color-luna-surface-light: #251A38;
-  --color-luna-border: #2E1F4A;
+  --color-luna-bg: #0f0a1a;
+  --color-luna-surface: #1a1128;
+  --color-luna-surface-light: #251a38;
+  --color-luna-border: #2e1f4a;
 
   /* Text */
-  --color-luna-text: #E8E0F0;
-  --color-luna-text-muted: #9B8FB8;
-  --color-luna-text-dim: #6B5F82;
+  --color-luna-text: #e8e0f0;
+  --color-luna-text-muted: #9b8fb8;
+  --color-luna-text-dim: #6b5f82;
 
   /* Menstrual — New Moon */
-  --color-phase-menstrual: #8B1A4A;
-  --color-phase-menstrual-light: #B8366E;
-  --color-phase-menstrual-dark: #2D0A1E;
+  --color-phase-menstrual: #8b1a4a;
+  --color-phase-menstrual-light: #b8366e;
+  --color-phase-menstrual-dark: #2d0a1e;
 
   /* Follicular — Waxing */
-  --color-phase-follicular: #4A90D9;
-  --color-phase-follicular-light: #6BA8E8;
-  --color-phase-follicular-dark: #1A2B4A;
+  --color-phase-follicular: #4a90d9;
+  --color-phase-follicular-light: #6ba8e8;
+  --color-phase-follicular-dark: #1a2b4a;
 
   /* Ovulation — Full Moon */
-  --color-phase-ovulation: #F5C842;
-  --color-phase-ovulation-light: #FFD966;
-  --color-phase-ovulation-dark: #D4A017;
+  --color-phase-ovulation: #f5c842;
+  --color-phase-ovulation-light: #ffd966;
+  --color-phase-ovulation-dark: #d4a017;
 
   /* Luteal — Waning */
-  --color-phase-luteal: #7B4B94;
-  --color-phase-luteal-light: #9B6BB4;
-  --color-phase-luteal-dark: #2E1A47;
+  --color-phase-luteal: #7b4b94;
+  --color-phase-luteal-light: #9b6bb4;
+  --color-phase-luteal-dark: #2e1a47;
 
   /* Glow effects */
   --color-glow-gold: rgba(245, 200, 66, 0.3);
@@ -58,7 +58,11 @@ html {
 body {
   background: var(--color-luna-bg);
   color: var(--color-luna-text);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-family:
+    var(--font-sans),
+    system-ui,
+    -apple-system,
+    sans-serif;
   min-height: 100dvh;
   overflow-x: hidden;
 }
@@ -103,28 +107,55 @@ body::before {
    Custom Animations
    ============================================ */
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 @keyframes pulse-glow {
-  0%, 100% { opacity: 0.5; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
 }
 
 @keyframes orbit {
-  from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
-  to { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+  from {
+    transform: rotate(0deg) translateX(120px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(120px) rotate(-360deg);
+  }
 }
 
 @keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
 }
 
 @keyframes breathe {
-  0%, 100% { transform: scale(1); opacity: 0.8; }
-  50% { transform: scale(1.02); opacity: 1; }
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
 }
 
 .animate-float {
@@ -169,19 +200,19 @@ body::before {
    Phase Gradients
    ============================================ */
 .gradient-menstrual {
-  background: linear-gradient(135deg, #8B1A4A, #2D0A1E);
+  background: linear-gradient(135deg, #8b1a4a, #2d0a1e);
 }
 
 .gradient-follicular {
-  background: linear-gradient(135deg, #4A90D9, #1A2B4A);
+  background: linear-gradient(135deg, #4a90d9, #1a2b4a);
 }
 
 .gradient-ovulation {
-  background: linear-gradient(135deg, #F5C842, #D4A017);
+  background: linear-gradient(135deg, #f5c842, #d4a017);
 }
 
 .gradient-luteal {
-  background: linear-gradient(135deg, #7B4B94, #2E1A47);
+  background: linear-gradient(135deg, #7b4b94, #2e1a47);
 }
 
 /* ============================================
@@ -189,5 +220,5 @@ body::before {
    ============================================ */
 ::selection {
   background: rgba(123, 75, 148, 0.4);
-  color: #F5C842;
+  color: #f5c842;
 }

@@ -61,10 +61,11 @@ export default function MoonOrb({
   const circumference = 2 * Math.PI * (size / 2 - 12);
   const progressOffset = circumference * (1 - progress);
 
-
-
   return (
-    <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
+    <div
+      className="relative flex items-center justify-center"
+      style={{ width: size, height: size }}
+    >
       {/* Outer glow */}
       <motion.div
         className="absolute rounded-full"
@@ -85,12 +86,7 @@ export default function MoonOrb({
       />
 
       {/* Progress ring */}
-      <svg
-        className="absolute"
-        width={size}
-        height={size}
-        viewBox={`0 0 ${size} ${size}`}
-      >
+      <svg className="absolute" width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
         {/* Background ring */}
         <circle
           cx={size / 2}

@@ -77,8 +77,10 @@ export default function CycleCalendar({
     const isFertile = isDateFertile(dateStr, lastPeriodStart, cycleLength);
 
     // Calculate what phase this day would be in
-    const dayDiff = Math.floor((date.getTime() - parseISO(lastPeriodStart).getTime()) / (1000 * 60 * 60 * 24));
-    const cycleDayForThisDate = ((dayDiff % cycleLength) + cycleLength) % cycleLength + 1;
+    const dayDiff = Math.floor(
+      (date.getTime() - parseISO(lastPeriodStart).getTime()) / (1000 * 60 * 60 * 24),
+    );
+    const cycleDayForThisDate = (((dayDiff % cycleLength) + cycleLength) % cycleLength) + 1;
     const phase = getPhaseForDay(cycleDayForThisDate, cycleLength);
 
     return { dateStr, isToday, isPeriod, isFertile, phase, cycleDayForThisDate };
@@ -141,9 +143,7 @@ export default function CycleCalendar({
                 key={info.dateStr}
                 onClick={() => onDayClick?.(info.dateStr)}
                 className={`relative h-11 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all duration-200 ${
-                  info.isToday
-                    ? 'ring-2 ring-phase-ovulation/60'
-                    : ''
+                  info.isToday ? 'ring-2 ring-phase-ovulation/60' : ''
                 } ${
                   info.isPeriod
                     ? 'bg-phase-menstrual/20'

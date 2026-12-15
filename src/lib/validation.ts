@@ -34,9 +34,7 @@ export const onboardingSchema = z.object({
     .int()
     .min(1, 'El periodo debe ser al menos 1 día')
     .max(10, 'El periodo no puede superar 10 días'),
-  lastPeriodStart: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Fecha inválida'),
+  lastPeriodStart: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Fecha inválida'),
 });
 
 /**

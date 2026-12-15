@@ -121,12 +121,18 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
     const updates: Record<string, unknown> = {};
     if (data.name !== undefined) updates.name = data.name;
-    if (data.averageCycleLength !== undefined) updates.average_cycle_length = data.averageCycleLength;
-    if (data.averagePeriodLength !== undefined) updates.average_period_length = data.averagePeriodLength;
+    if (data.averageCycleLength !== undefined)
+      updates.average_cycle_length = data.averageCycleLength;
+    if (data.averagePeriodLength !== undefined)
+      updates.average_period_length = data.averagePeriodLength;
     if (data.lastPeriodStart !== undefined) updates.last_period_start = data.lastPeriodStart;
-    if (data.onboardingCompleted !== undefined) updates.onboarding_completed = data.onboardingCompleted;
+    if (data.onboardingCompleted !== undefined)
+      updates.onboarding_completed = data.onboardingCompleted;
 
-    const { error: updateError } = await supabase.from('profiles').update(updates).eq('id', user.id);
+    const { error: updateError } = await supabase
+      .from('profiles')
+      .update(updates)
+      .eq('id', user.id);
 
     if (updateError) {
       console.error('Error updating profile:', updateError.message);

@@ -7,7 +7,13 @@ import MoonOrb from '@/components/MoonOrb';
 import PhaseCard from '@/components/PhaseCard';
 import { useUser } from '@/context/UserContext';
 import { calculatePrediction, formatDateEs } from '@/lib/cycle-engine';
-import { PHASES, PHASE_ORDER, DEMO_LAST_PERIOD, DEMO_CYCLE_LENGTH, DEMO_PERIOD_LENGTH } from '@/lib/constants';
+import {
+  PHASES,
+  PHASE_ORDER,
+  DEMO_LAST_PERIOD,
+  DEMO_CYCLE_LENGTH,
+  DEMO_PERIOD_LENGTH,
+} from '@/lib/constants';
 import { CyclePrediction } from '@/types';
 
 export default function HomePage() {
@@ -59,9 +65,7 @@ export default function HomePage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <h1 className="text-2xl font-bold text-luna-text">
-          Luna Cycle
-        </h1>
+        <h1 className="text-2xl font-bold text-luna-text">Luna Cycle</h1>
         <p className="text-sm text-luna-text-muted mt-1">
           {user ? `Hola, ${user.name} ✨` : 'Tu ciclo, tu poder ✨'}
         </p>
@@ -172,9 +176,7 @@ export default function HomePage() {
             </div>
             <div>
               <p className="text-sm text-luna-text">Ovulación</p>
-              <p className="text-xs text-luna-text-dim">
-                {formatDateEs(prediction.ovulationDate)}
-              </p>
+              <p className="text-xs text-luna-text-dim">{formatDateEs(prediction.ovulationDate)}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -184,7 +186,8 @@ export default function HomePage() {
             <div>
               <p className="text-sm text-luna-text">Ventana fértil</p>
               <p className="text-xs text-luna-text-dim">
-                {formatDateEs(prediction.fertileWindowStart)} — {formatDateEs(prediction.fertileWindowEnd)}
+                {formatDateEs(prediction.fertileWindowStart)} —{' '}
+                {formatDateEs(prediction.fertileWindowEnd)}
               </p>
             </div>
           </div>
@@ -210,9 +213,7 @@ export default function HomePage() {
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2 }}
         >
-          <p className="text-xs text-luna-text-dim mb-3">
-            Estás viendo datos de demostración
-          </p>
+          <p className="text-xs text-luna-text-dim mb-3">Estás viendo datos de demostración</p>
           <button
             onClick={() => router.push('/auth/login')}
             className="px-6 py-3 rounded-2xl bg-linear-to-r from-phase-luteal to-phase-follicular text-white text-sm font-semibold shadow-lg shadow-phase-luteal/20 hover:shadow-phase-luteal/40 transition-shadow"

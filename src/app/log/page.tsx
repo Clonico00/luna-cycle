@@ -32,11 +32,7 @@ export default function LogPage() {
 
   return (
     <div className="max-w-lg mx-auto px-4 pt-8">
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mb-6"
-      >
+      <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
         <h1 className="text-xl font-bold text-luna-text">Registro diario</h1>
         <p className="text-sm text-luna-text-muted mt-1">
           {phaseInfo.emoji} {phaseInfo.name} — Día {cycleDay}

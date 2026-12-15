@@ -70,7 +70,10 @@ export default function LoginPage() {
               exit={{ opacity: 0, y: -20 }}
             >
               <div>
-                <label htmlFor="email" className="text-xs font-medium text-luna-text-muted uppercase tracking-wider block mb-2">
+                <label
+                  htmlFor="email"
+                  className="text-xs font-medium text-luna-text-muted uppercase tracking-wider block mb-2"
+                >
                   Email
                 </label>
                 <input
@@ -84,9 +87,7 @@ export default function LoginPage() {
                 />
               </div>
 
-              {error && (
-                <p className="text-xs text-phase-menstrual-light">{error}</p>
-              )}
+              {error && <p className="text-xs text-phase-menstrual-light">{error}</p>}
 
               <motion.button
                 type="submit"

@@ -6,7 +6,12 @@ import PhaseCard from '@/components/PhaseCard';
 import PhaseRing from '@/components/PhaseRing';
 import { useUser } from '@/context/UserContext';
 import { calculatePrediction } from '@/lib/cycle-engine';
-import { PHASES, DEFAULT_CYCLE_LENGTH, DEFAULT_PERIOD_LENGTH, DEMO_LAST_PERIOD } from '@/lib/constants';
+import {
+  PHASES,
+  DEFAULT_CYCLE_LENGTH,
+  DEFAULT_PERIOD_LENGTH,
+  DEMO_LAST_PERIOD,
+} from '@/lib/constants';
 import { CyclePrediction } from '@/types';
 
 const FOOD_TIPS: Record<string, { title: string; items: string[] }> = {
@@ -24,7 +29,12 @@ const FOOD_TIPS: Record<string, { title: string; items: string[] }> = {
   },
   luteal: {
     title: 'Alimentos equilibrantes',
-    items: ['Nueces y semillas', 'Camote y carbohidratos', 'Magnesio (cacao)', 'Infusión de manzanilla'],
+    items: [
+      'Nueces y semillas',
+      'Camote y carbohidratos',
+      'Magnesio (cacao)',
+      'Infusión de manzanilla',
+    ],
   },
 };
 
@@ -63,7 +73,13 @@ export default function InsightsPage() {
   if (!prediction) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh]">
-        <motion.div className="text-4xl" animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 2, repeat: Infinity }}>🔮</motion.div>
+        <motion.div
+          className="text-4xl"
+          animate={{ scale: [1, 1.1, 1] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          🔮
+        </motion.div>
         <p className="text-sm text-luna-text-muted mt-4">Leyendo las estrellas...</p>
       </div>
     );
@@ -88,11 +104,7 @@ export default function InsightsPage() {
 
   return (
     <div className="max-w-lg mx-auto px-4 pt-8">
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mb-6"
-      >
+      <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
         <h1 className="text-xl font-bold text-luna-text">Insights</h1>
         <p className="text-sm text-luna-text-muted mt-1">
           Sabiduría personalizada para tu fase actual 🔮
@@ -116,16 +128,17 @@ export default function InsightsPage() {
             <span className="text-2xl">⚡</span>
             <h3 className="text-sm font-semibold text-luna-text">Tu energía hoy</h3>
           </div>
-          <p className="text-sm text-luna-text-muted leading-relaxed">
-            {phaseInfo.energy}
-          </p>
+          <p className="text-sm text-luna-text-muted leading-relaxed">{phaseInfo.energy}</p>
           <div className="mt-3 flex items-center gap-2">
             {Array.from({ length: 5 }).map((_, i) => {
               const energyLevel =
-                prediction.currentPhase === 'menstrual' ? 2
-                : prediction.currentPhase === 'follicular' ? 3.5
-                : prediction.currentPhase === 'ovulation' ? 5
-                : 2.5;
+                prediction.currentPhase === 'menstrual'
+                  ? 2
+                  : prediction.currentPhase === 'follicular'
+                    ? 3.5
+                    : prediction.currentPhase === 'ovulation'
+                      ? 5
+                      : 2.5;
               return (
                 <div
                   key={i}

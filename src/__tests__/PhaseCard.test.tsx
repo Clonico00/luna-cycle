@@ -14,10 +14,16 @@ function stripMotionProps(props: Record<string, unknown>) {
 vi.mock('framer-motion', () => ({
   motion: {
     div: ({ children, ...props }: React.PropsWithChildren<Record<string, unknown>>) => {
-      return <div {...(stripMotionProps(props) as React.HTMLAttributes<HTMLDivElement>)}>{children}</div>;
+      return (
+        <div {...(stripMotionProps(props) as React.HTMLAttributes<HTMLDivElement>)}>{children}</div>
+      );
     },
     button: ({ children, ...props }: React.PropsWithChildren<Record<string, unknown>>) => {
-      return <button {...(stripMotionProps(props) as React.ButtonHTMLAttributes<HTMLButtonElement>)}>{children}</button>;
+      return (
+        <button {...(stripMotionProps(props) as React.ButtonHTMLAttributes<HTMLButtonElement>)}>
+          {children}
+        </button>
+      );
     },
   },
   AnimatePresence: ({ children }: React.PropsWithChildren) => children,

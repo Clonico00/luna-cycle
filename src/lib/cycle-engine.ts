@@ -46,7 +46,10 @@ import { PHASES, DEFAULT_CYCLE_LENGTH, DEFAULT_PERIOD_LENGTH } from './constants
  * getPhaseForDay(10, 35);  // 'follicular'
  * ```
  */
-export function getPhaseForDay(day: number, cycleLength: number = DEFAULT_CYCLE_LENGTH): CyclePhase {
+export function getPhaseForDay(
+  day: number,
+  cycleLength: number = DEFAULT_CYCLE_LENGTH,
+): CyclePhase {
   const periodEnd = DEFAULT_PERIOD_LENGTH;
   const follicularEnd = Math.round(cycleLength * 0.43); // ~day 12
   const ovulationEnd = Math.round(cycleLength * 0.57); // ~day 16

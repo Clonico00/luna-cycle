@@ -15,7 +15,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mood, Symptom, FlowIntensity, EnergyLevel } from '@/types';
 
@@ -78,17 +78,6 @@ export default function SymptomLogger({ onSave, initialData }: SymptomLoggerProp
   const [notes, setNotes] = useState(initialData?.notes ?? '');
   const [saved, setSaved] = useState(false);
 
-  // Sync state when initialData changes (e.g. after async fetch completes)
-  useEffect(() => {
-    if (initialData) {
-      setFlow(initialData.flow ?? 'none');
-      setMoods(initialData.moods ?? []);
-      setSymptoms(initialData.symptoms ?? []);
-      setEnergy(initialData.energy ?? 3);
-      setNotes(initialData.notes ?? '');
-    }
-  }, [initialData]);
-
   const toggleMood = (mood: Mood) => {
     setMoods((prev) => (prev.includes(mood) ? prev.filter((m) => m !== mood) : [...prev, mood]));
   };
@@ -124,7 +113,9 @@ export default function SymptomLogger({ onSave, initialData }: SymptomLoggerProp
               }`}
               whileTap={{ scale: 0.95 }}
             >
-              <span className={`text-lg ${flow === option.value ? 'text-phase-menstrual-light' : 'text-luna-text-dim'}`}>
+              <span
+                className={`text-lg ${flow === option.value ? 'text-phase-menstrual-light' : 'text-luna-text-dim'}`}
+              >
                 {option.icon}
               </span>
               <span className="text-[10px] text-luna-text-muted">{option.label}</span>
@@ -180,7 +171,9 @@ export default function SymptomLogger({ onSave, initialData }: SymptomLoggerProp
                 whileTap={{ scale: 0.95 }}
               >
                 <span className="text-base">{option.icon}</span>
-                <span className="text-[11px] text-luna-text-muted leading-tight">{option.label}</span>
+                <span className="text-[11px] text-luna-text-muted leading-tight">
+                  {option.label}
+                </span>
               </motion.button>
             );
           })}

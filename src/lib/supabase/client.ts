@@ -24,10 +24,7 @@ export function createClient() {
   if (!supabaseUrl || !supabaseAnonKey) {
     // Return a mock-like client that won't crash the app
     // In development without Supabase, the app works with demo data
-    return createBrowserClient(
-      'https://placeholder.supabase.co',
-      'placeholder-key',
-    );
+    return createBrowserClient('https://placeholder.supabase.co', 'placeholder-key');
   }
   return createBrowserClient(supabaseUrl, supabaseAnonKey);
 }

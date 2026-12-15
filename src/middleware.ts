@@ -33,9 +33,7 @@ export async function middleware(request: NextRequest) {
           return request.cookies.getAll();
         },
         setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value),
-          );
+          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
           response = NextResponse.next({ request });
           cookiesToSet.forEach(({ name, value, options }) =>
             response.cookies.set(name, value, options),
@@ -45,7 +43,9 @@ export async function middleware(request: NextRequest) {
     },
   );
 
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   // If no user session, redirect to login
   if (!user) {
@@ -58,5 +58,11 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/log/:path*', '/calendar/:path*', '/insights/:path*', '/settings/:path*', '/onboarding/:path*'],
+  matcher: [
+    '/log/:path*',
+    '/calendar/:path*',
+    '/insights/:path*',
+    '/settings/:path*',
+    '/onboarding/:path*',
+  ],
 };

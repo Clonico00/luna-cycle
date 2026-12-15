@@ -40,15 +40,9 @@ export default function SettingsPage() {
 
   return (
     <div className="max-w-lg mx-auto px-4 pt-8">
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mb-6"
-      >
+      <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
         <h1 className="text-xl font-bold text-luna-text">Configuración</h1>
-        <p className="text-sm text-luna-text-muted mt-1">
-          Personaliza tu experiencia ⚙️
-        </p>
+        <p className="text-sm text-luna-text-muted mt-1">Personaliza tu experiencia ⚙️</p>
       </motion.div>
 
       <motion.div
@@ -109,7 +103,9 @@ export default function SettingsPage() {
             <div>
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-luna-text-muted">Duración del periodo</span>
-                <span className="text-sm font-bold text-phase-menstrual-light">{periodLength} días</span>
+                <span className="text-sm font-bold text-phase-menstrual-light">
+                  {periodLength} días
+                </span>
               </div>
               <input
                 type="range"

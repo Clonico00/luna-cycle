@@ -16,15 +16,9 @@ export default function CalendarPage() {
 
   return (
     <div className="max-w-lg mx-auto px-4 pt-8">
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mb-6"
-      >
+      <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
         <h1 className="text-xl font-bold text-luna-text">Calendario</h1>
-        <p className="text-sm text-luna-text-muted mt-1">
-          Visualiza tus fases y predicciones 📅
-        </p>
+        <p className="text-sm text-luna-text-muted mt-1">Visualiza tus fases y predicciones 📅</p>
       </motion.div>
 
       <motion.div

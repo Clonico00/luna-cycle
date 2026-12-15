@@ -25,10 +25,10 @@ export interface PhaseRingProps {
 }
 
 const RING_PHASES: { phase: CyclePhase; startAngle: number; endAngle: number }[] = [
-  { phase: 'menstrual', startAngle: -90, endAngle: -90 + 64 },    // ~18% of cycle
-  { phase: 'follicular', startAngle: -90 + 64, endAngle: -90 + 154 },  // ~25%
-  { phase: 'ovulation', startAngle: -90 + 154, endAngle: -90 + 206 },  // ~14%
-  { phase: 'luteal', startAngle: -90 + 206, endAngle: -90 + 360 },     // ~43%
+  { phase: 'menstrual', startAngle: -90, endAngle: -90 + 64 }, // ~18% of cycle
+  { phase: 'follicular', startAngle: -90 + 64, endAngle: -90 + 154 }, // ~25%
+  { phase: 'ovulation', startAngle: -90 + 154, endAngle: -90 + 206 }, // ~14%
+  { phase: 'luteal', startAngle: -90 + 206, endAngle: -90 + 360 }, // ~43%
 ];
 
 function describeArc(cx: number, cy: number, r: number, startAngle: number, endAngle: number) {
