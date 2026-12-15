@@ -29,7 +29,7 @@ function BarRow({
     <div className="flex items-center gap-3">
       <span className="w-28 shrink-0 text-xs text-luna-text-muted truncate">{label}</span>
       <div
-        className="flex-1 h-2 rounded-full bg-white/5 overflow-hidden"
+        className="flex-1 h-2 rounded-full bg-luna-fill overflow-hidden"
         role="img"
         aria-label={`${label}: ${suffix}`}
       >

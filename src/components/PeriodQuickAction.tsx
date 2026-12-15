@@ -70,7 +70,7 @@ export default function PeriodQuickAction() {
             max={today}
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="flex-1 rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-sm text-luna-text"
+            className="flex-1 rounded-xl bg-luna-fill border border-luna-line px-3 py-2 text-sm text-luna-text"
           />
           <button
             type="button"

@@ -7,15 +7,17 @@
 
 @theme inline {
   /* Base night sky */
-  --color-luna-bg: #0f0a1a;
-  --color-luna-surface: #1a1128;
-  --color-luna-surface-light: #251a38;
-  --color-luna-border: #2e1f4a;
+  --color-luna-bg: var(--luna-bg);
+  --color-luna-surface: var(--luna-surface);
+  --color-luna-surface-light: var(--luna-surface-light);
+  --color-luna-border: var(--luna-border);
+  --color-luna-fill: var(--luna-fill);
+  --color-luna-line: var(--luna-line);
 
   /* Text */
-  --color-luna-text: #e8e0f0;
-  --color-luna-text-muted: #9b8fb8;
-  --color-luna-text-dim: #6b5f82;
+  --color-luna-text: var(--luna-text);
+  --color-luna-text-muted: var(--luna-text-muted);
+  --color-luna-text-dim: var(--luna-text-dim);
 
   /* Menstrual — New Moon */
   --color-phase-menstrual: #8b1a4a;
@@ -49,6 +51,49 @@
 }
 
 /* ============================================
+   Theme tokens — dark (default) and light.
+   <html data-theme="light|dark"> is set by lib/theme.ts.
+   ============================================ */
+:root,
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --luna-bg: #0f0a1a;
+  --luna-bg-rgb: 15, 10, 26;
+  --luna-surface: #1a1128;
+  --luna-surface-light: #251a38;
+  --luna-border: #2e1f4a;
+  --luna-fill: rgba(255, 255, 255, 0.06);
+  --luna-line: rgba(255, 255, 255, 0.1);
+  --luna-text: #e8e0f0;
+  --luna-text-muted: #9b8fb8;
+  --luna-text-dim: #6b5f82;
+  --glass-bg: rgba(26, 17, 40, 0.6);
+  --glass-bg-light: rgba(37, 26, 56, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --star-rgb: 255, 255, 255;
+  --star-opacity: 1;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --luna-bg: #f7f3fb;
+  --luna-bg-rgb: 247, 243, 251;
+  --luna-surface: #ffffff;
+  --luna-surface-light: #ece5f5;
+  --luna-border: #ddd2ec;
+  --luna-fill: rgba(60, 40, 90, 0.06);
+  --luna-line: rgba(60, 40, 90, 0.14);
+  --luna-text: #2a1d3e;
+  --luna-text-muted: #5f5278;
+  --luna-text-dim: #7a6d92;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-light: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(60, 40, 90, 0.1);
+  --star-rgb: 90, 60, 130;
+  --star-opacity: 0.5;
+}
+
+/* ============================================
    Base Styles
    ============================================ */
 html {
@@ -73,16 +118,17 @@ body::before {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.15), transparent),
-    radial-gradient(1px 1px at 40% 70%, rgba(255, 255, 255, 0.1), transparent),
-    radial-gradient(1px 1px at 60% 20%, rgba(255, 255, 255, 0.12), transparent),
-    radial-gradient(1px 1px at 80% 50%, rgba(255, 255, 255, 0.08), transparent),
-    radial-gradient(1.5px 1.5px at 10% 80%, rgba(255, 255, 255, 0.18), transparent),
-    radial-gradient(1px 1px at 70% 90%, rgba(255, 255, 255, 0.06), transparent),
-    radial-gradient(1.5px 1.5px at 90% 10%, rgba(255, 255, 255, 0.14), transparent),
-    radial-gradient(1px 1px at 50% 50%, rgba(255, 255, 255, 0.1), transparent),
-    radial-gradient(1px 1px at 30% 60%, rgba(255, 255, 255, 0.07), transparent),
-    radial-gradient(1.5px 1.5px at 85% 35%, rgba(255, 255, 255, 0.11), transparent);
+    radial-gradient(1px 1px at 20% 30%, rgba(var(--star-rgb), 0.15), transparent),
+    radial-gradient(1px 1px at 40% 70%, rgba(var(--star-rgb), 0.1), transparent),
+    radial-gradient(1px 1px at 60% 20%, rgba(var(--star-rgb), 0.12), transparent),
+    radial-gradient(1px 1px at 80% 50%, rgba(var(--star-rgb), 0.08), transparent),
+    radial-gradient(1.5px 1.5px at 10% 80%, rgba(var(--star-rgb), 0.18), transparent),
+    radial-gradient(1px 1px at 70% 90%, rgba(var(--star-rgb), 0.06), transparent),
+    radial-gradient(1.5px 1.5px at 90% 10%, rgba(var(--star-rgb), 0.14), transparent),
+    radial-gradient(1px 1px at 50% 50%, rgba(var(--star-rgb), 0.1), transparent),
+    radial-gradient(1px 1px at 30% 60%, rgba(var(--star-rgb), 0.07), transparent),
+    radial-gradient(1.5px 1.5px at 85% 35%, rgba(var(--star-rgb), 0.11), transparent);
+  opacity: var(--star-opacity);
   pointer-events: none;
   z-index: 0;
 }
@@ -183,17 +229,17 @@ body::before {
    Glass Morphism
    ============================================ */
 .glass {
-  background: rgba(26, 17, 40, 0.6);
+  background: var(--glass-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
 }
 
 .glass-light {
-  background: rgba(37, 26, 56, 0.4);
+  background: var(--glass-bg-light);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
 }
 
 /* ============================================
@@ -255,4 +301,18 @@ body::after {
   pointer-events: none;
   z-index: 0;
   transition: background 0.6s ease;
+}
+
+/* iOS standalone uses a translucent status bar with white text, so keep a dark
+   strip behind it in the light theme (zero height in a normal browser tab). */
+html[data-theme='light']::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top);
+  background: #0f0a1a;
+  z-index: 200;
+  pointer-events: none;
 }

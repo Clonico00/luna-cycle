@@ -8,6 +8,7 @@ import { cycleSettingsSchema } from '@/lib/validation';
 import PushToggle from '@/components/PushToggle';
 import DataControls from '@/components/DataControls';
 import AppLockSettings from '@/components/AppLockSettings';
+import ThemeSettings from '@/components/ThemeSettings';
 import Link from 'next/link';
 
 export default function SettingsPage() {
@@ -146,14 +147,11 @@ export default function SettingsPage() {
               <span className="text-sm text-luna-text-muted">Versión</span>
               <span className="text-sm text-luna-text">1.0.0</span>
             </div>
-            <div className="flex justify-between items-center">
-              <span className="text-sm text-luna-text-muted">Tema</span>
-              <span className="text-sm text-luna-text">Luna Nocturna 🌙</span>
-            </div>
           </div>
         </div>
 
         {user && <PushToggle />}
+        <ThemeSettings />
         {user && <AppLockSettings />}
         <DataControls />
         <Link

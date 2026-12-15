@@ -46,7 +46,7 @@ export default function PhaseCard({
       <motion.button
         onClick={onClick}
         className={`relative flex items-center gap-3 p-3 rounded-2xl transition-all duration-300 w-full text-left ${
-          isActive ? 'glass border-white/10' : 'hover:bg-luna-surface-light/30'
+          isActive ? 'glass border-luna-line' : 'hover:bg-luna-surface-light/30'
         }`}
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}

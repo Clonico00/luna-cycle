@@ -6,6 +6,8 @@ import ServiceWorkerRegister from '@/components/ServiceWorkerRegister';
 import PhaseTheme from '@/components/PhaseTheme';
 import GuidedTour from '@/components/GuidedTour';
 import AppLock from '@/components/AppLock';
+import ThemeSync from '@/components/ThemeSync';
+import { THEME_INIT_SCRIPT } from '@/lib/theme';
 
 export const metadata: Metadata = {
   title: 'Lunara — Tu ciclo, en sintonía con la luna',
@@ -35,9 +37,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="antialiased">
         <ServiceWorkerRegister />
+        <ThemeSync />
         <UserProvider>
           <PhaseTheme />
           <a

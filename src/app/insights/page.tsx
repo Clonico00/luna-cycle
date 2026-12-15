@@ -149,7 +149,7 @@ export default function InsightsPage() {
                   key={i}
                   className="flex-1 h-2 rounded-full transition-all"
                   style={{
-                    backgroundColor: i < energyLevel ? phaseInfo.color : 'rgba(255,255,255,0.06)',
+                    backgroundColor: i < energyLevel ? phaseInfo.color : 'var(--luna-fill)',
                     opacity: i < energyLevel ? 0.4 + (i / 5) * 0.6 : 0.3,
                   }}
                 />

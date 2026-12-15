@@ -93,7 +93,7 @@ export default function MoonOrb({
           cy={size / 2}
           r={size / 2 - 12}
           fill="none"
-          stroke="rgba(255,255,255,0.06)"
+          stroke="var(--luna-fill)"
           strokeWidth="3"
         />
         {/* Progress ring */}
@@ -127,7 +127,7 @@ export default function MoonOrb({
               cx={x}
               cy={y}
               r={i + 1 === currentDay ? 4 : 1.5}
-              fill={isActive ? colors[0] : 'rgba(255,255,255,0.1)'}
+              fill={isActive ? colors[0] : 'var(--luna-line)'}
               opacity={i + 1 === currentDay ? 1 : isActive ? 0.6 : 0.3}
             />
           );
@@ -167,7 +167,7 @@ export default function MoonOrb({
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(90deg, transparent 20%, rgba(15, 10, 26, 0.85) 45%, rgba(15, 10, 26, 0.95) 100%)',
+                'linear-gradient(90deg, transparent 20%, rgba(var(--luna-bg-rgb), 0.85) 45%, rgba(var(--luna-bg-rgb), 0.95) 100%)',
             }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -179,7 +179,7 @@ export default function MoonOrb({
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(90deg, transparent 40%, rgba(15, 10, 26, 0.7) 60%, rgba(15, 10, 26, 0.9) 100%)',
+                'linear-gradient(90deg, transparent 40%, rgba(var(--luna-bg-rgb), 0.7) 60%, rgba(var(--luna-bg-rgb), 0.9) 100%)',
             }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -191,7 +191,7 @@ export default function MoonOrb({
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(90deg, rgba(15, 10, 26, 0.9) 0%, rgba(15, 10, 26, 0.7) 40%, transparent 60%)',
+                'linear-gradient(90deg, rgba(var(--luna-bg-rgb), 0.9) 0%, rgba(var(--luna-bg-rgb), 0.7) 40%, transparent 60%)',
             }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
