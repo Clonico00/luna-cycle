@@ -8,7 +8,7 @@ const POINTS = [
   {
     icon: '🌙',
     title: 'Tu ciclo, contado en lunas',
-    text: 'Luna nueva, creciente, llena y menguante: cada fase trae su energía, su ánimo y sus consejos. No es una tabla de fechas, es un mapa de cómo te sientes.',
+    text: 'Luna nueva, creciente, llena y menguante: de un vistazo sabes en qué punto estás y cuándo llega tu próximo periodo.',
   },
   {
     icon: '⚡',

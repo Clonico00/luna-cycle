@@ -4,19 +4,12 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import MoonOrb from '@/components/MoonOrb';
-import PhaseCard from '@/components/PhaseCard';
 import PeriodQuickAction from '@/components/PeriodQuickAction';
 import Welcome from '@/components/Welcome';
 import InstallHint from '@/components/InstallHint';
 import { useUser } from '@/context/UserContext';
 import { calculatePrediction, formatDateEs } from '@/lib/cycle-engine';
-import {
-  PHASES,
-  PHASE_ORDER,
-  DEMO_LAST_PERIOD,
-  DEMO_CYCLE_LENGTH,
-  DEMO_PERIOD_LENGTH,
-} from '@/lib/constants';
+import { PHASES, DEMO_LAST_PERIOD, DEMO_CYCLE_LENGTH, DEMO_PERIOD_LENGTH } from '@/lib/constants';
 import { CyclePrediction } from '@/types';
 
 export default function HomePage() {
@@ -94,9 +87,9 @@ export default function HomePage() {
         />
       </motion.div>
 
-      {/* Phase name & season */}
+      {/* Phase name and the one number that matters */}
       <motion.div
-        className="text-center mb-6"
+        className="text-center mb-8"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5 }}
@@ -104,135 +97,19 @@ export default function HomePage() {
         <h2 className="text-xl font-bold" style={{ color: phaseInfo.color }}>
           {phaseInfo.name}
         </h2>
-        <p className="text-sm text-luna-text-muted">{phaseInfo.season}</p>
-        <p className="text-xs text-luna-text-dim mt-2">
+        <p className="text-sm text-luna-text-muted mt-2">
           {prediction.daysUntilNextPeriod > 0
-            ? `${prediction.daysUntilNextPeriod} días para tu próximo periodo`
+            ? `Tu próximo periodo llega en ${prediction.daysUntilNextPeriod} ${
+                prediction.daysUntilNextPeriod === 1 ? 'día' : 'días'
+              }`
             : 'Tu periodo podría comenzar hoy'}
+        </p>
+        <p className="text-xs text-luna-text-dim mt-1">
+          {formatDateEs(prediction.nextPeriodStart)}
         </p>
       </motion.div>
 
-      {/* Quick stats */}
-      <motion.div
-        data-tour="stats"
-        className="grid grid-cols-3 gap-3 w-full mb-6"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.6 }}
-      >
-        <div className="glass rounded-2xl p-3 text-center">
-          <p className="text-lg font-bold text-phase-ovulation">{prediction.currentDay}</p>
-          <p className="text-[10px] text-luna-text-dim">Día del ciclo</p>
-        </div>
-        <div className="glass rounded-2xl p-3 text-center">
-          <p className="text-lg font-bold text-phase-menstrual-light">
-            {prediction.daysUntilNextPeriod}
-          </p>
-          <p className="text-[10px] text-luna-text-dim">Días restantes</p>
-        </div>
-        <div className="glass rounded-2xl p-3 text-center">
-          <p className="text-lg font-bold text-phase-follicular">{cycleLength}</p>
-          <p className="text-[10px] text-luna-text-dim">Duración ciclo</p>
-        </div>
-      </motion.div>
-
-      {/* Current phase card */}
-      <motion.div
-        className="w-full mb-6"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.7 }}
-      >
-        <PhaseCard phase={prediction.currentPhase} isActive />
-      </motion.div>
-
-      {/* All phases mini */}
-      <motion.div
-        className="w-full glass rounded-3xl p-4 mb-6"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.8 }}
-      >
-        <h3 className="text-xs font-semibold text-luna-text-dim uppercase tracking-wider mb-3 px-1">
-          Fases del ciclo
-        </h3>
-        <div className="space-y-1">
-          {PHASE_ORDER.map((phase) => (
-            <PhaseCard
-              key={phase}
-              phase={phase}
-              isActive={phase === prediction.currentPhase}
-              compact
-            />
-          ))}
-        </div>
-      </motion.div>
-
       <PeriodQuickAction />
-
-      {/* Upcoming events */}
-      <motion.div
-        className="w-full glass rounded-3xl p-5 mb-6"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.9 }}
-      >
-        <h3 className="text-xs font-semibold text-luna-text-dim uppercase tracking-wider mb-4">
-          Próximos eventos
-        </h3>
-        <div className="space-y-3">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-phase-ovulation/20 flex items-center justify-center">
-              <span className="text-sm">🥚</span>
-            </div>
-            <div>
-              <p className="text-sm text-luna-text">Ovulación</p>
-              <p className="text-xs text-luna-text-dim">{formatDateEs(prediction.ovulationDate)}</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-phase-follicular/20 flex items-center justify-center">
-              <span className="text-sm">💫</span>
-            </div>
-            <div>
-              <p className="text-sm text-luna-text">Ventana fértil</p>
-              <p className="text-xs text-luna-text-dim">
-                {formatDateEs(prediction.fertileWindowStart)} —{' '}
-                {formatDateEs(prediction.fertileWindowEnd)}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-phase-menstrual/20 flex items-center justify-center">
-              <span className="text-sm">🌑</span>
-            </div>
-            <div>
-              <p className="text-sm text-luna-text">Próximo periodo</p>
-              <p className="text-xs text-luna-text-dim">
-                {formatDateEs(prediction.nextPeriodStart)}
-              </p>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* CTA if not logged in */}
-      {!user && !loading && (
-        <motion.div
-          className="w-full text-center mb-8"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-        >
-          <p className="text-xs text-luna-text-dim mb-3">Estás viendo datos de demostración</p>
-          <button
-            onClick={() => router.push('/auth/login')}
-            className="px-6 py-3 rounded-2xl bg-linear-to-r from-phase-luteal to-phase-follicular text-white text-sm font-semibold shadow-lg shadow-phase-luteal/20 hover:shadow-phase-luteal/40 transition-shadow"
-          >
-            Comenzar mi viaje lunar ✨
-          </button>
-        </motion.div>
-      )}
     </div>
   );
 }

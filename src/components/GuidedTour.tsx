@@ -20,65 +20,35 @@ export const TOUR_STEPS: TourStep[] = [
   {
     route: '/',
     title: `Bienvenida a ${APP_NAME}`,
-    text: 'No es un calendario más: aquí tu ciclo se cuenta como las fases de la luna. Te enseño la app pieza a pieza, en menos de un minuto.',
+    text: 'Una app sencilla: tu ciclo contado como las fases de la luna. Te lo enseño en medio minuto.',
   },
   {
     route: '/',
     target: 'moon',
     title: 'Tu luna de hoy',
-    text: 'Esta luna es tu ciclo. Cambia de forma y de color según la fase en la que estás: nueva, creciente, llena o menguante.',
-  },
-  {
-    route: '/',
-    target: 'stats',
-    title: 'Tu ciclo de un vistazo',
-    text: 'El día del ciclo en el que estás, los días que faltan para tu próximo periodo y la duración media de tu ciclo.',
+    text: 'Cambia de forma según la fase en la que estás, y debajo ves cuánto falta para tu próximo periodo.',
   },
   {
     route: '/',
     target: 'period',
     title: 'Tu periodo, en un toque',
-    text: 'Cuando te llegue, pulsa "Mi periodo empezó hoy". Si se te pasó, elige otro día. Con cada registro, las predicciones se ajustan a ti.',
+    text: 'Cuando te llegue, pulsa "Mi periodo empezó hoy". Si se te pasó, elige otro día. Las predicciones se ajustan a ti.',
   },
   {
     route: '/',
     target: 'nav',
-    title: 'Cinco pantallas',
-    text: 'Desde esta barra te mueves por la app: Luna, Registro, Calendario, Insights y Perfil. Vamos a verlas.',
-  },
-  {
-    route: '/log',
-    target: 'log-form',
-    title: 'Registra cómo estás',
-    text: 'Anota el flujo, tu ánimo, tu energía y tus síntomas. Son diez segundos y es lo que hace que la app te conozca de verdad.',
-  },
-  {
-    route: '/calendar',
-    target: 'calendar',
-    title: 'Tu calendario',
-    text: 'Ves tus fases y tus predicciones. Toca cualquier día para añadir o corregir un registro; los días con registro llevan un punto.',
-  },
-  {
-    route: '/insights',
-    target: 'phase-ring',
-    title: 'Aprende de tu cuerpo',
-    text: 'Aquí tienes consejos de alimentación y movimiento para tu fase, y tendencias de tu energía, ánimo y síntomas cuando acumules registros.',
-  },
-  {
-    route: '/settings',
-    target: 'push',
-    title: 'Avisos',
-    text: 'Activa los avisos y te recordamos antes de que llegue tu periodo y cuando empiece tu ventana fértil. También puedes descargar o borrar tus datos desde aquí.',
+    title: 'Todo lo demás',
+    text: 'En Registro anotas cómo te sientes, en Calendario ves y corriges tus días, y en Perfil activas los avisos.',
   },
   {
     route: '/',
     title: 'Ponla en tu pantalla de inicio',
-    text: 'En iPhone: abre Lunara en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio». En Android: menú ⋮ y «Instalar app». Se abre a pantalla completa, como una app, y así podrás recibir avisos.',
+    text: 'En iPhone: abre Lunara en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio». En Android: menú ⋮ y «Instalar app». Así se abre a pantalla completa y puedes recibir avisos.',
   },
   {
     route: '/',
     title: '¡Todo listo!',
-    text: 'Puedes repetir esta visita cuando quieras desde Perfil. Que disfrutes de tu ciclo.',
+    text: 'Puedes repetir esta visita cuando quieras desde Perfil.',
   },
 ];
 

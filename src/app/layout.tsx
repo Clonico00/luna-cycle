@@ -3,7 +3,6 @@ import './globals.css';
 import { UserProvider } from '@/context/UserContext';
 import BottomNav from '@/components/BottomNav';
 import ServiceWorkerRegister from '@/components/ServiceWorkerRegister';
-import PhaseTheme from '@/components/PhaseTheme';
 import GuidedTour from '@/components/GuidedTour';
 import AppLock from '@/components/AppLock';
 import ThemeSync from '@/components/ThemeSync';
@@ -45,7 +44,6 @@ export default function RootLayout({
         <ServiceWorkerRegister />
         <ThemeSync />
         <UserProvider>
-          <PhaseTheme />
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:absolute focus:z-100 focus:top-4 focus:left-4 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-phase-luteal focus:text-white focus:text-sm"

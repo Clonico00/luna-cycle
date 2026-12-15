@@ -20,7 +20,6 @@ const NAV_ITEMS = [
   { href: '/', label: 'Luna', icon: '🌙' },
   { href: '/log', label: 'Registro', icon: '✨' },
   { href: '/calendar', label: 'Calendario', icon: '📅' },
-  { href: '/insights', label: 'Insights', icon: '🔮' },
   { href: '/settings', label: 'Perfil', icon: '⚙️' },
 ];
 

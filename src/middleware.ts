@@ -4,13 +4,13 @@ import { createServerClient } from '@supabase/ssr';
 /**
  * Middleware that protects authenticated routes.
  *
- * Routes that require auth: `/log`, `/calendar`, `/insights`,
+ * Routes that require auth: `/log`, `/calendar`,
  * `/settings`, `/onboarding`.
  *
  * Public routes: `/`, `/auth/*`.
  */
 
-const PROTECTED_PATHS = ['/log', '/calendar', '/insights', '/settings', '/onboarding'];
+const PROTECTED_PATHS = ['/log', '/calendar', '/settings', '/onboarding'];
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -58,11 +58,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    '/log/:path*',
-    '/calendar/:path*',
-    '/insights/:path*',
-    '/settings/:path*',
-    '/onboarding/:path*',
-  ],
+  matcher: ['/log/:path*', '/calendar/:path*', '/settings/:path*', '/onboarding/:path*'],
 };

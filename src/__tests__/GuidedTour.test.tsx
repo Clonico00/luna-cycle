@@ -81,13 +81,14 @@ describe('GuidedTour', () => {
     target.remove();
   });
 
-  it('navigates to the screen a step belongs to', () => {
+  it('is short and stays on the home screen', () => {
+    expect(TOUR_STEPS.length).toBeLessThanOrEqual(6);
+    expect(TOUR_STEPS.every((st) => st.route === '/')).toBe(true);
     render(<GuidedTour />);
-    const logStep = TOUR_STEPS.findIndex((s) => s.route === '/log');
-    for (let i = 0; i < logStep; i++) {
+    for (let i = 0; i < TOUR_STEPS.length - 1; i++) {
       fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
     }
-    expect(push).toHaveBeenCalledWith('/log');
+    expect(push).not.toHaveBeenCalled();
   });
 
   it('finishes on the last step', () => {
