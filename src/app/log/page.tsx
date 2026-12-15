@@ -1,25 +1,37 @@
 'use client';
 
-import { useEffect, useMemo } from 'react';
+import { Suspense, useEffect, useMemo } from 'react';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import SymptomLogger from '@/components/SymptomLogger';
 import { useUser } from '@/context/UserContext';
 import { useDayLog } from '@/hooks/useDayLog';
-import { todayISO, getPhaseInfoForDay, getCurrentCycleDay } from '@/lib/cycle-engine';
+import {
+  todayISO,
+  getPhaseInfoForDay,
+  getCycleDayForDate,
+  resolveLogDate,
+  formatDateEs,
+} from '@/lib/cycle-engine';
 import { DEFAULT_CYCLE_LENGTH } from '@/lib/constants';
 
-export default function LogPage() {
+function LogContent() {
   const { user } = useUser();
   const { log, loading, fetchLog, saveLog } = useDayLog(user?.id);
+  const searchParams = useSearchParams();
 
   const lastPeriodStart = user?.lastPeriodStart;
   const avgCycleLength = user?.averageCycleLength ?? DEFAULT_CYCLE_LENGTH;
 
-  // Compute date-dependent values synchronously (client-only component)
+  // Client-only component: computing "today" synchronously is safe.
   const today = useMemo(() => todayISO(), []);
+  const date = resolveLogDate(searchParams.get('date'), today);
+  const isToday = date === today;
+
   const cycleDay = useMemo(
-    () => (lastPeriodStart ? getCurrentCycleDay(lastPeriodStart) : 14),
-    [lastPeriodStart],
+    () => (lastPeriodStart ? getCycleDayForDate(date, lastPeriodStart, avgCycleLength) : 14),
+    [date, lastPeriodStart, avgCycleLength],
   );
   const phaseInfo = useMemo(
     () => getPhaseInfoForDay(cycleDay, avgCycleLength),
@@ -27,16 +39,28 @@ export default function LogPage() {
   );
 
   useEffect(() => {
-    if (today) fetchLog(today);
-  }, [fetchLog, today]);
+    fetchLog(date);
+  }, [fetchLog, date]);
 
   return (
     <div className="max-w-lg mx-auto px-4 pt-8">
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
-        <h1 className="text-xl font-bold text-luna-text">Registro diario</h1>
+        <h1 className="text-xl font-bold text-luna-text">
+          {isToday ? 'Registro diario' : `Registro del ${formatDateEs(date, "d 'de' MMMM")}`}
+        </h1>
         <p className="text-sm text-luna-text-muted mt-1">
           {phaseInfo.emoji} {phaseInfo.name} — Día {cycleDay}
         </p>
+        {!isToday && (
+          <div className="mt-3 flex gap-4 text-xs">
+            <Link href="/calendar" className="text-luna-text-muted underline underline-offset-2">
+              ← Volver al calendario
+            </Link>
+            <Link href="/log" className="text-luna-text-muted underline underline-offset-2">
+              Ir a hoy
+            </Link>
+          </div>
+        )}
       </motion.div>
 
       <motion.div
@@ -55,7 +79,8 @@ export default function LogPage() {
           </div>
         ) : (
           <SymptomLogger
-            onSave={(data) => saveLog({ ...data, date: today })}
+            key={date}
+            onSave={(data) => saveLog({ ...data, date })}
             initialData={
               log
                 ? {
@@ -71,5 +96,13 @@ export default function LogPage() {
         )}
       </motion.div>
     </div>
+  );
+}
+
+export default function LogPage() {
+  return (
+    <Suspense fallback={null}>
+      <LogContent />
+    </Suspense>
   );
 }

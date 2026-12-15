@@ -229,3 +229,32 @@ export function formatDateEs(dateStr: string, formatStr: string = 'd MMM yyyy'):
 export function todayISO(): string {
   return format(new Date(), 'yyyy-MM-dd');
 }
+
+/**
+ * Cycle day (1-based, wrapping every `cycleLength` days) for **any** date,
+ * past or future, relative to a known period start.
+ *
+ * @param date ISO date to evaluate.
+ * @param lastPeriodStart ISO date of a known period start.
+ * @param cycleLength Average cycle length in days.
+ */
+export function getCycleDayForDate(
+  date: string,
+  lastPeriodStart: string,
+  cycleLength: number,
+): number {
+  const diff = differenceInDays(startOfDay(parseISO(date)), startOfDay(parseISO(lastPeriodStart)));
+  return (((diff % cycleLength) + cycleLength) % cycleLength) + 1;
+}
+
+/**
+ * Validate a `?date=` query value for the daily log.
+ * Returns the date when it is a real `YYYY-MM-DD` not after `today`,
+ * otherwise falls back to `today`.
+ */
+export function resolveLogDate(param: string | null | undefined, today: string): string {
+  if (!param || !/^\d{4}-\d{2}-\d{2}$/.test(param)) return today;
+  const parsed = parseISO(param);
+  if (Number.isNaN(parsed.getTime()) || format(parsed, 'yyyy-MM-dd') !== param) return today;
+  return param > today ? today : param;
+}
