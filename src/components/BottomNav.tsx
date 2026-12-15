@@ -33,6 +33,7 @@ export default function BottomNav() {
     pathname.startsWith('/auth') ||
     pathname.startsWith('/onboarding') ||
     pathname.startsWith('/privacy') ||
+    pathname.startsWith('/p/') ||
     (!loading && !user)
   ) {
     return null;

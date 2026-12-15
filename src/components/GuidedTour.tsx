@@ -149,7 +149,8 @@ export default function GuidedTour() {
     !!user?.onboardingCompleted &&
     !pathname.startsWith('/auth') &&
     !pathname.startsWith('/onboarding') &&
-    !pathname.startsWith('/privacy');
+    !pathname.startsWith('/privacy') &&
+    !pathname.startsWith('/p/');
   const active = eligible && !seen;
   const [steps] = useState(() => stepsFor(isInstalled()));
   const step = steps[index];

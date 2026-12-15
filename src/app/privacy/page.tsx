@@ -38,6 +38,14 @@ export default function PrivacyPage() {
         comerciales y no usamos rastreadores publicitarios.
       </p>
 
+      <h2 className="text-base font-semibold mt-8">Compartir con tu pareja</h2>
+      <p className="text-sm text-luna-text-muted mt-2 leading-relaxed">
+        Es opcional y lo controlas tú. El enlace solo muestra tu nombre de pila, la fase del ciclo y
+        consejos para acompañarte; nunca síntomas, notas ni registros. Cualquiera que tenga el
+        enlace puede verlo, así que envíalo solo a quien quieras. Puedes desactivarlo o generar uno
+        nuevo en Ajustes y deja de funcionar al instante.
+      </p>
+
       <h2 className="text-base font-semibold mt-8">Tu control</h2>
       <p className="text-sm text-luna-text-muted mt-2 leading-relaxed">
         En Ajustes puedes descargar todos tus datos en un archivo o borrar tu cuenta y todo lo

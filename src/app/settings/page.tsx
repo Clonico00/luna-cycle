@@ -9,6 +9,7 @@ import PushToggle from '@/components/PushToggle';
 import DataControls from '@/components/DataControls';
 import AppLockSettings from '@/components/AppLockSettings';
 import ThemeSettings from '@/components/ThemeSettings';
+import ShareSettings from '@/components/ShareSettings';
 import Link from 'next/link';
 
 export default function SettingsPage() {
@@ -151,6 +152,7 @@ export default function SettingsPage() {
         </div>
 
         {user && <PushToggle />}
+        {user && <ShareSettings />}
         <ThemeSettings />
         {user && <AppLockSettings />}
         <DataControls />

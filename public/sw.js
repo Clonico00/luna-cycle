@@ -67,7 +67,8 @@ self.addEventListener('fetch', (event) => {
       fetch(request)
         .then((res) => {
           // Don't cache redirects (e.g. protected page -> login).
-          if (res.ok && !res.redirected) {
+          // Never cache a partner share page (private, must reflect revocation).
+          if (res.ok && !res.redirected && !url.pathname.startsWith('/p/')) {
             const copy = res.clone();
             caches.open(CACHE).then((c) => c.put(request, copy));
           }
