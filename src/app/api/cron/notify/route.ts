@@ -39,6 +39,8 @@ export async function GET(request: Request) {
   setVapidDetails('mailto:noreply@luna-cycle.app', vapidPublic, vapidPrivate);
   const supabase = createClient(url, serviceKey, { auth: { persistSession: false } });
   const today = todayInTimeZone();
+  // ?test=1 sends a test message to every subscription (still requires CRON_SECRET).
+  const isTest = new URL(request.url).searchParams.get('test') === '1';
 
   const { data: subs, error } = await supabase
     .from('push_subscriptions')
@@ -58,11 +60,9 @@ export async function GET(request: Request) {
   for (const sub of subscriptions) {
     const profile = profileById.get(sub.user_id);
     if (!profile) continue;
-    const message = buildNotification(
-      profile.last_period_start,
-      profile.average_cycle_length,
-      today,
-    );
+    const message = isTest
+      ? { title: '🌙 Luna Cycle', body: 'Notificación de prueba: los avisos funcionan.', url: '/' }
+      : buildNotification(profile.last_period_start, profile.average_cycle_length, today);
     if (!message) continue;
 
     try {
