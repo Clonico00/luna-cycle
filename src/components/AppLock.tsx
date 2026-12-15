@@ -109,31 +109,33 @@ export default function AppLock() {
       aria-modal="true"
       aria-label="App bloqueada"
       data-testid="app-lock"
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 bg-luna-bg"
+      className="fixed inset-0 z-[100] flex flex-col items-center overflow-y-auto px-6 py-6 bg-luna-bg"
     >
-      <div className="text-5xl mb-4" aria-hidden="true">
-        🔒
-      </div>
-      <PinPad
-        title={`${APP_NAME} está bloqueada`}
-        subtitle="Introduce tu PIN"
-        error={blocked ? `Demasiados intentos. Espera ${secondsLeft} s.` : error}
-        disabled={blocked}
-        onComplete={handlePin}
-      />
-      <div className="mt-8 flex flex-col items-center gap-3">
-        {credentialId && (
-          <button
-            type="button"
-            onClick={() => void tryBiometric()}
-            className="text-sm text-phase-follicular underline"
-          >
-            Usar Face ID / huella
+      <div className="my-auto flex flex-col items-center">
+        <div className="text-5xl mb-4" aria-hidden="true">
+          🔒
+        </div>
+        <PinPad
+          title={`${APP_NAME} está bloqueada`}
+          subtitle="Introduce tu PIN"
+          error={blocked ? `Demasiados intentos. Espera ${secondsLeft} s.` : error}
+          disabled={blocked}
+          onComplete={handlePin}
+        />
+        <div className="mt-8 flex flex-col items-center gap-3">
+          {credentialId && (
+            <button
+              type="button"
+              onClick={() => void tryBiometric()}
+              className="text-sm text-phase-follicular underline"
+            >
+              Usar Face ID / huella
+            </button>
+          )}
+          <button type="button" onClick={forgot} className="text-xs text-luna-text-dim underline">
+            Olvidé mi PIN (cerrar sesión)
           </button>
-        )}
-        <button type="button" onClick={forgot} className="text-xs text-luna-text-dim underline">
-          Olvidé mi PIN (cerrar sesión)
-        </button>
+        </div>
       </div>
     </div>
   );

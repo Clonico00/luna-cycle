@@ -56,7 +56,7 @@ export default function OnboardingPage() {
   return (
     <div className="min-h-dvh flex flex-col items-center justify-center px-6">
       {/* Background */}
-      <div className="fixed inset-0 flex items-center justify-center pointer-events-none">
+      <div className="fixed inset-0 flex items-center justify-center overflow-hidden pointer-events-none">
         <motion.div
           className="w-125 h-125 rounded-full"
           style={{

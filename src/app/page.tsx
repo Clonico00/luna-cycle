@@ -79,12 +79,14 @@ export default function HomePage() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, delay: 0.2 }}
       >
-        <MoonOrb
-          phase={prediction.currentPhase}
-          progress={prediction.cycleProgress}
-          currentDay={prediction.currentDay}
-          cycleLength={cycleLength}
-        />
+        <div className="max-[300px]:-my-7 max-[300px]:scale-[0.8]">
+          <MoonOrb
+            phase={prediction.currentPhase}
+            progress={prediction.cycleProgress}
+            currentDay={prediction.currentDay}
+            cycleLength={cycleLength}
+          />
+        </div>
       </motion.div>
 
       {/* Phase name and the one number that matters */}

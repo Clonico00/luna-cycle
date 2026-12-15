@@ -5,6 +5,9 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useUser } from '@/context/UserContext';
 import { APP_NAME } from '@/lib/brand';
 
+/** Below this viewport height the tour drops the spotlight. */
+const COMPACT_HEIGHT = 600;
+
 export const TOUR_STORAGE_KEY = 'lunara-tour-v2';
 export const TOUR_START_EVENT = 'lunara:start-tour';
 
@@ -195,11 +198,14 @@ export default function GuidedTour() {
 
   const isLast = index === steps.length - 1;
   const ready = measured?.index === index && pathname === step.route;
-  const rect = ready ? measured.rect : null;
+  // On short screens (small phones, landscape) the card and the spotlight cannot
+  // both fit, so the page is simply dimmed and the card stays fully visible.
+  const compact = typeof window !== 'undefined' && window.innerHeight < COMPACT_HEIGHT;
+  const rect = ready && !compact ? measured.rect : null;
   const viewportHeight = typeof window === 'undefined' ? 700 : window.innerHeight;
   const viewportWidth = typeof window === 'undefined' ? 400 : window.innerWidth;
   const cardWidth = Math.min(360, viewportWidth - 32);
-  const cardTop = placeCard(rect, viewportHeight);
+  const cardTop = compact ? 8 : placeCard(rect, viewportHeight);
   const cardLeft = (viewportWidth - cardWidth) / 2;
 
   return (
@@ -239,7 +245,14 @@ export default function GuidedTour() {
 
       <div
         className="fixed z-[71] rounded-3xl p-5 bg-luna-surface border border-luna-border shadow-2xl"
-        style={{ top: cardTop, left: cardLeft, width: cardWidth, minHeight: CARD_HEIGHT - 40 }}
+        style={{
+          top: cardTop,
+          left: cardLeft,
+          width: cardWidth,
+          minHeight: compact ? undefined : CARD_HEIGHT - 40,
+          maxHeight: viewportHeight - cardTop - 8,
+          overflowY: 'auto',
+        }}
       >
         <p className="text-[10px] uppercase tracking-wider text-luna-text-dim">
           Paso {index + 1} de {steps.length}

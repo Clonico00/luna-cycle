@@ -50,7 +50,10 @@ export default function RootLayout({
           >
             Saltar al contenido
           </a>
-          <main id="main-content" className="relative z-10 min-h-dvh pb-20">
+          <main
+            id="main-content"
+            className="relative z-10 min-h-dvh pb-[calc(5rem+env(safe-area-inset-bottom))]"
+          >
             {children}
           </main>
           <BottomNav />

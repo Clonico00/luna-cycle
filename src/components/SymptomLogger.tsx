@@ -106,7 +106,7 @@ export default function SymptomLogger({ onSave, initialData }: SymptomLoggerProp
             <motion.button
               key={option.value}
               onClick={() => setFlow(option.value)}
-              className={`flex-1 flex flex-col items-center gap-1.5 py-3 px-2 rounded-2xl transition-all duration-200 ${
+              className={`flex-1 min-w-0 flex flex-col items-center gap-1.5 py-3 px-1 rounded-2xl transition-all duration-200 ${
                 flow === option.value
                   ? 'bg-phase-menstrual/20 border border-phase-menstrual/40'
                   : 'bg-luna-surface/50 border border-transparent hover:bg-luna-surface-light/50'
