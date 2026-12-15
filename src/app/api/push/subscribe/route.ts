@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createClient } from '@/lib/supabase/server';
+import { isAllowedPushEndpoint } from '@/lib/push-endpoint';
 
 const subscriptionSchema = z.object({
   endpoint: z.url(),
@@ -19,6 +20,8 @@ export async function POST(request: Request) {
   if (!parsed.success) return NextResponse.json({ error: 'invalid' }, { status: 400 });
 
   const { endpoint, keys } = parsed.data;
+  if (!isAllowedPushEndpoint(endpoint))
+    return NextResponse.json({ error: 'invalid' }, { status: 400 });
   const { error } = await supabase
     .from('push_subscriptions')
     .upsert(
