@@ -50,6 +50,7 @@ npm install
    - `supabase/schema.sql` — perfiles, registros y ciclos
    - `supabase/push.sql` — suscripciones de notificaciones
    - `supabase/share.sql` — enlaces para compartir
+   - `supabase/hardening.sql` — refuerzo de seguridad de las funciones (se puede repetir sin problema)
 
 ### 3. Variables de entorno
 
@@ -81,12 +82,40 @@ npm run dev
 | `npm run format` | Prettier |
 | `npm run type-check` | TypeScript check |
 
+## 🏗 Cómo está montada
+
+```
+Móvil (PWA)  ──►  Vercel (Next.js: páginas + /api)  ──►  Supabase (Auth + Postgres con RLS)
+                        ▲
+                  Vercel Cron (cada día) ──► avisos push
+```
+
+- El navegador habla directamente con Supabase para los datos de cada persona; las reglas de acceso (RLS) de la base de datos son la barrera real.
+- Solo hay tres rutas de servidor, y las tres comprueban quién llama: `/api/push/subscribe` (guarda el aviso), `/api/account` (borra la cuenta) y `/api/cron/notify` (avisos diarios, protegida con `CRON_SECRET`).
+- La lógica del ciclo (fases, predicciones) es código puro en `src/lib/cycle-engine.ts`, fácil de probar.
+- Las claves secretas solo existen como variables de entorno en Vercel.
+
+```
+src/app/         páginas y rutas de API
+src/components/  pantallas y piezas de interfaz
+src/lib/         lógica pura (ciclo, bloqueo, compartir, avisos)
+src/context/     sesión y perfil
+supabase/        SQL: tablas, reglas de acceso, funciones
+```
+
 ## 🔐 Privacidad y seguridad
 
-- Todas las tablas usan **Row Level Security**: cada persona solo ve sus filas.
-- El enlace para compartir pasa por una función SQL (`get_shared_cycle`) que devuelve únicamente nombre de pila y parámetros del ciclo.
+- Todas las tablas usan **Row Level Security**: cada persona solo ve y modifica sus filas. Sin sesión, las tablas devuelven vacío.
+- El enlace para compartir usa un token aleatorio de 192 bits y pasa por una función SQL (`get_shared_cycle`) que devuelve únicamente nombre de pila y parámetros del ciclo.
+- **Cabeceras de seguridad**: CSP (solo permite conectar con tu Supabase), protección contra iframes, `nosniff`, política de referrer y de permisos.
+- Las suscripciones de notificaciones solo se aceptan de los servicios de push conocidos (Google, Mozilla, Apple, Microsoft).
+- **Dependabot** vigila las dependencias y el CI ejecuta lint, tipos, formato, tests y build en cada subida.
 - Sin anuncios, sin rastreadores y sin venta de datos.
 - El bloqueo con PIN es una barrera de privacidad local, no un cifrado de los datos.
+
+## 📱 Compatibilidad
+
+Revisada en 16 tamaños de pantalla, de 280 px (móvil plegado) a tablet, en vertical y horizontal: sin desbordes ni elementos solapados, también con la barra inferior del iPhone, la pantalla de bloqueo y la visita guiada.
 
 ## 🌙 Las fases
 
