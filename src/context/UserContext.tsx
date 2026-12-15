@@ -79,21 +79,27 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_IN' && session?.user) {
-        const { data: profile, error: profileError } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('id', session.user.id)
-          .single();
+        const userId = session.user.id;
+        // IMPORTANT: never await Supabase calls inside this callback. supabase-js
+        // holds its auth lock while running it, so a query here deadlocks and the
+        // profile never loads. Defer the work to the next tick instead.
+        setTimeout(async () => {
+          const { data: profile, error: profileError } = await supabase
+            .from('profiles')
+            .select('*')
+            .eq('id', userId)
+            .single();
 
-        if (profileError) {
-          console.error('Error fetching profile on sign in:', profileError.message);
-          setError('No se pudo cargar tu perfil.');
-        } else if (profile) {
-          setUser(mapProfileRow(profile as unknown as ProfileRow));
-          setError(null);
-        }
+          if (profileError) {
+            console.error('Error fetching profile on sign in:', profileError.message);
+            setError('No se pudo cargar tu perfil.');
+          } else if (profile) {
+            setUser(mapProfileRow(profile as unknown as ProfileRow));
+            setError(null);
+          }
+        }, 0);
       } else if (event === 'SIGNED_OUT') {
         setUser(null);
         setError(null);
