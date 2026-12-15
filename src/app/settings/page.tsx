@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { useUser } from '@/context/UserContext';
 import { useRouter } from 'next/navigation';
 import { cycleSettingsSchema } from '@/lib/validation';
+import PushToggle from '@/components/PushToggle';
 
 export default function SettingsPage() {
   const { user, updateProfile, signOut } = useUser();
@@ -148,6 +149,8 @@ export default function SettingsPage() {
             </div>
           </div>
         </div>
+
+        {user && <PushToggle />}
 
         {/* Sign out */}
         {user && (
