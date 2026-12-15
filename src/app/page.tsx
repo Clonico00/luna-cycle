@@ -74,7 +74,7 @@ export default function HomePage() {
       >
         <h1 className="text-2xl font-bold text-luna-text">Lunara</h1>
         <p className="text-sm text-luna-text-muted mt-1">
-          {user ? `Hola, ${user.name} ✨` : 'Tu ciclo, tu poder ✨'}
+          {user ? `Hola, ${user.name} ✨` : 'Tu ciclo, en sintonía con la luna ✨'}
         </p>
       </motion.div>
 

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useUser } from '@/context/UserContext';
+import { APP_TAGLINE } from '@/lib/brand';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -56,7 +57,7 @@ export default function LoginPage() {
             🌙
           </motion.div>
           <h1 className="text-3xl font-bold text-luna-text">Lunara</h1>
-          <p className="text-sm text-luna-text-muted mt-2">Tu ciclo, tu poder</p>
+          <p className="text-sm text-luna-text-muted mt-2">{APP_TAGLINE}</p>
         </div>
 
         <AnimatePresence mode="wait">
@@ -105,12 +106,12 @@ export default function LoginPage() {
                     ◌
                   </motion.span>
                 ) : (
-                  'Recibir magic link ✨'
+                  'Enviarme el enlace de acceso'
                 )}
               </motion.button>
 
               <p className="text-[10px] text-luna-text-dim text-center">
-                Te enviaremos un enlace mágico para acceder sin contraseña
+                Te enviaremos un enlace para entrar sin contraseña
               </p>
             </motion.form>
           ) : (
@@ -129,7 +130,11 @@ export default function LoginPage() {
               </motion.div>
               <h2 className="text-lg font-bold text-luna-text mb-2">¡Revisa tu email!</h2>
               <p className="text-sm text-luna-text-muted mb-4">
-                Enviamos un enlace mágico a <strong className="text-luna-text">{email}</strong>
+                Te hemos enviado un enlace de acceso a{' '}
+                <strong className="text-luna-text">{email}</strong>
+              </p>
+              <p className="text-xs text-luna-text-dim mb-4">
+                ¿No llega? Revisa la carpeta de spam o correo no deseado.
               </p>
               <button
                 onClick={() => setSent(false)}
