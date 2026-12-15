@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import PhaseCard from '@/components/PhaseCard';
 import PhaseRing from '@/components/PhaseRing';
+import TrendCharts from '@/components/TrendCharts';
 import { useUser } from '@/context/UserContext';
 import { calculatePrediction } from '@/lib/cycle-engine';
 import {
@@ -120,6 +121,10 @@ export default function InsightsPage() {
         {/* Current Phase Card */}
         <motion.div variants={item}>
           <PhaseCard phase={prediction.currentPhase} isActive />
+        </motion.div>
+
+        <motion.div variants={item}>
+          <TrendCharts />
         </motion.div>
 
         {/* Energy message */}

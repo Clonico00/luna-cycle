@@ -222,3 +222,37 @@ body::before {
   background: rgba(123, 75, 148, 0.4);
   color: #f5c842;
 }
+
+/* ============================================
+   Phase theme — set by <PhaseTheme /> via html[data-phase]
+   A soft coloured glow at the top of the screen.
+   ============================================ */
+html {
+  --phase-glow: rgba(123, 75, 148, 0.18);
+}
+
+html[data-phase='menstrual'] {
+  --phase-glow: rgba(184, 54, 110, 0.22);
+}
+
+html[data-phase='follicular'] {
+  --phase-glow: rgba(74, 144, 217, 0.2);
+}
+
+html[data-phase='ovulation'] {
+  --phase-glow: rgba(245, 200, 66, 0.18);
+}
+
+html[data-phase='luteal'] {
+  --phase-glow: rgba(123, 75, 148, 0.24);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(120% 60% at 50% -10%, var(--phase-glow), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.6s ease;
+}

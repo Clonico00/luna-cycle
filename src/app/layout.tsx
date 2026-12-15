@@ -3,6 +3,7 @@ import './globals.css';
 import { UserProvider } from '@/context/UserContext';
 import BottomNav from '@/components/BottomNav';
 import ServiceWorkerRegister from '@/components/ServiceWorkerRegister';
+import PhaseTheme from '@/components/PhaseTheme';
 
 export const metadata: Metadata = {
   title: 'Luna Cycle — Tu ciclo, tu poder',
@@ -38,6 +39,7 @@ export default function RootLayout({
       <body className="antialiased">
         <ServiceWorkerRegister />
         <UserProvider>
+          <PhaseTheme />
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:absolute focus:z-100 focus:top-4 focus:left-4 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-phase-luteal focus:text-white focus:text-sm"

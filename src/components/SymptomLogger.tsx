@@ -44,7 +44,7 @@ const FLOW_OPTIONS: { value: FlowIntensity; label: string; icon: string }[] = [
   { value: 'heavy', label: 'Abundante', icon: '●' },
 ];
 
-const MOOD_OPTIONS: { value: Mood; label: string; icon: string }[] = [
+export const MOOD_OPTIONS: { value: Mood; label: string; icon: string }[] = [
   { value: 'happy', label: 'Feliz', icon: '😊' },
   { value: 'calm', label: 'Tranquila', icon: '😌' },
   { value: 'energetic', label: 'Energética', icon: '⚡' },
@@ -55,7 +55,7 @@ const MOOD_OPTIONS: { value: Mood; label: string; icon: string }[] = [
   { value: 'tired', label: 'Cansada', icon: '😴' },
 ];
 
-const SYMPTOM_OPTIONS: { value: Symptom; label: string; icon: string }[] = [
+export const SYMPTOM_OPTIONS: { value: Symptom; label: string; icon: string }[] = [
   { value: 'cramps', label: 'Cólicos', icon: '🔥' },
   { value: 'headache', label: 'Dolor de cabeza', icon: '🤕' },
   { value: 'bloating', label: 'Hinchazón', icon: '🎈' },
