@@ -108,8 +108,8 @@ export default function ShareSettings() {
   const btn = 'w-full py-2.5 rounded-xl text-sm text-luna-text-muted border border-luna-border';
 
   return (
-    <div data-tour="share" className="glass rounded-3xl p-5 mb-6">
-      <h3 className="text-sm font-semibold text-luna-text">💞 Compartir con tu pareja</h3>
+    <div data-tour="share" className="glass rounded-xl p-5 mb-6">
+      <h3 className="text-sm font-semibold text-luna-text">Compartir con tu pareja</h3>
       <p className="text-xs text-luna-text-dim mt-1">
         Un enlace de solo lectura que muestra únicamente tu nombre, la fase del ciclo y consejos
         para acompañarte. Nunca síntomas, notas ni registros. Puedes desactivarlo cuando quieras.
@@ -122,7 +122,7 @@ export default function ShareSettings() {
           type="button"
           onClick={create}
           disabled={busy}
-          className="w-full mt-4 py-2.5 rounded-xl text-sm font-medium bg-phase-luteal text-white disabled:opacity-50"
+          className="w-full mt-4 py-2.5 rounded-xl text-sm font-medium bg-luna-primary text-luna-on-primary disabled:opacity-50"
         >
           Crear enlace
         </button>
@@ -136,7 +136,7 @@ export default function ShareSettings() {
           <button
             type="button"
             onClick={share}
-            className="w-full py-2.5 rounded-xl text-sm font-medium bg-phase-luteal text-white"
+            className="w-full py-2.5 rounded-xl text-sm font-medium bg-luna-primary text-luna-on-primary"
           >
             Enviar enlace
           </button>

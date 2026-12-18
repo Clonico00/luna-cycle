@@ -112,9 +112,6 @@ export default function AppLock() {
       className="fixed inset-0 z-[100] flex flex-col items-center overflow-y-auto px-6 py-6 bg-luna-bg"
     >
       <div className="my-auto flex flex-col items-center">
-        <div className="text-5xl mb-4" aria-hidden="true">
-          🔒
-        </div>
         <PinPad
           title={`${APP_NAME} está bloqueada`}
           subtitle="Introduce tu PIN"

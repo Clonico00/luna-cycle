@@ -3,7 +3,6 @@
 import Link from 'next/link';
 
 import { useEffect } from 'react';
-import { motion } from 'framer-motion';
 
 export default function GlobalError({
   error,
@@ -18,13 +17,6 @@ export default function GlobalError({
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] px-6 text-center">
-      <motion.div
-        className="text-6xl mb-4"
-        animate={{ rotate: [0, 10, -10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-      >
-        🌘
-      </motion.div>
       <h2 className="text-xl font-bold text-luna-text mb-2">Algo salió mal</h2>
       <p className="text-sm text-luna-text-muted mb-6 max-w-xs">
         Ha ocurrido un error inesperado. Puedes intentar de nuevo o volver al inicio.
@@ -32,13 +24,13 @@ export default function GlobalError({
       <div className="flex gap-3">
         <button
           onClick={reset}
-          className="px-5 py-2.5 rounded-2xl text-sm font-semibold bg-linear-to-r from-phase-luteal to-phase-follicular text-white"
+          className="px-5 py-2.5 rounded-lg text-sm font-semibold bg-luna-primary text-luna-on-primary"
         >
           Intentar de nuevo
         </button>
         <Link
           href="/"
-          className="px-5 py-2.5 rounded-2xl text-sm text-luna-text-muted border border-luna-border"
+          className="px-5 py-2.5 rounded-lg text-sm text-luna-text-muted border border-luna-border"
         >
           Ir al inicio
         </Link>

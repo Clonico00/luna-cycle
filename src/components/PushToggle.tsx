@@ -100,10 +100,10 @@ export default function PushToggle() {
   };
 
   return (
-    <div data-tour="push" className="glass rounded-3xl p-5 mb-6">
+    <div data-tour="push" className="glass rounded-xl p-5 mb-6">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-luna-text">🔔 Avisos</h3>
+          <h3 className="text-sm font-semibold text-luna-text">Avisos</h3>
           <p className="text-xs text-luna-text-dim mt-1">
             Te avisamos antes de tu periodo y al empezar tu ventana fértil.
           </p>
@@ -117,7 +117,7 @@ export default function PushToggle() {
             className={`shrink-0 px-4 py-2 rounded-xl text-xs font-medium transition-colors disabled:opacity-50 ${
               status === 'on'
                 ? 'bg-phase-luteal/30 text-luna-text border border-phase-luteal/40'
-                : 'bg-phase-luteal text-white'
+                : 'bg-luna-primary text-luna-on-primary'
             }`}
           >
             {status === 'on' ? 'Desactivar' : 'Activar'}

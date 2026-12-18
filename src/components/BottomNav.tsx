@@ -1,26 +1,23 @@
 /**
  * @module BottomNav
  *
- * Fixed bottom navigation bar rendered on all authenticated pages.
+ * Fixed bottom bar with three text tabs: Hoy, Fases and Calendario.
  *
- * Hides automatically on `/auth/*` and `/onboarding` routes.
- * Uses Framer Motion `layoutId` for a smooth active-tab indicator.
- *
- * Navigation items are defined in the local `NAV_ITEMS` array.
+ * Hides automatically on `/auth/*`, `/onboarding`, `/privacy` and the public
+ * partner page, and for signed-out visitors. The daily log and settings are
+ * reached from Hoy, the calendar and the header.
  */
 
 'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion } from 'framer-motion';
 import { useUser } from '@/context/UserContext';
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Luna', icon: '🌙' },
-  { href: '/log', label: 'Registro', icon: '✨' },
-  { href: '/calendar', label: 'Calendario', icon: '📅' },
-  { href: '/settings', label: 'Perfil', icon: '⚙️' },
+  { href: '/', label: 'Hoy' },
+  { href: '/phases', label: 'Fases' },
+  { href: '/calendar', label: 'Calendario' },
 ];
 
 export default function BottomNav() {
@@ -41,39 +38,25 @@ export default function BottomNav() {
   return (
     <nav
       data-tour="nav"
-      className="fixed bottom-0 left-0 right-0 z-50 glass"
+      className="fixed bottom-0 left-0 right-0 z-50 bg-luna-bg border-t border-luna-line"
       role="navigation"
       aria-label="Navegación principal"
     >
-      <div className="max-w-lg mx-auto flex items-center justify-around py-2 px-4">
+      <div className="max-w-lg mx-auto flex px-6">
         {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href;
           return (
             <Link
               key={item.href}
               href={item.href}
-              aria-label={item.label}
-              className="relative flex flex-col items-center gap-0.5 py-1 px-3"
+              aria-current={isActive ? 'page' : undefined}
+              className={`flex-1 h-16 -mt-px flex items-center justify-center text-sm tracking-wide border-t-2 ${
+                isActive
+                  ? 'border-luna-text text-luna-text font-medium'
+                  : 'border-transparent text-luna-text-muted'
+              }`}
             >
-              {isActive && (
-                <motion.div
-                  layoutId="nav-indicator"
-                  className="absolute -top-1 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-phase-ovulation"
-                  transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                />
-              )}
-              <span
-                className={`text-xl transition-transform duration-200 ${isActive ? 'scale-110' : ''}`}
-              >
-                {item.icon}
-              </span>
-              <span
-                className={`text-[10px] transition-colors duration-200 ${
-                  isActive ? 'text-luna-text' : 'text-luna-text-dim'
-                }`}
-              >
-                {item.label}
-              </span>
+              {item.label}
             </Link>
           );
         })}

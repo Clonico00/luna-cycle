@@ -1,12 +1,12 @@
 @import 'tailwindcss';
 
 /* ============================================
-   Luna Cycle — Global Styles & Theme
-   Dark-first lunar design system
+   Lunara — Global Styles & Theme
+   Natural / clinical minimalism: flour, carbon, sage.
+   Light is the default; carbon is the dark variant.
    ============================================ */
 
 @theme inline {
-  /* Base night sky */
   --color-luna-bg: var(--luna-bg);
   --color-luna-surface: var(--luna-surface);
   --color-luna-surface-light: var(--luna-surface-light);
@@ -14,83 +14,76 @@
   --color-luna-fill: var(--luna-fill);
   --color-luna-line: var(--luna-line);
 
-  /* Text */
   --color-luna-text: var(--luna-text);
   --color-luna-text-muted: var(--luna-text-muted);
   --color-luna-text-dim: var(--luna-text-dim);
 
-  /* Menstrual — New Moon */
-  --color-phase-menstrual: #8b1a4a;
-  --color-phase-menstrual-light: #b8366e;
-  --color-phase-menstrual-dark: #2d0a1e;
+  /* Main action colour and the text on top of it */
+  --color-luna-primary: var(--luna-primary);
+  --color-luna-on-primary: var(--luna-on-primary);
 
-  /* Follicular — Waxing */
-  --color-phase-follicular: #4a90d9;
-  --color-phase-follicular-light: #6ba8e8;
-  --color-phase-follicular-dark: #1a2b4a;
+  /* Phase tones (kept as tokens so every screen follows the theme) */
+  --color-phase-menstrual: var(--p-menstrual);
+  --color-phase-menstrual-light: var(--p-menstrual);
+  --color-phase-menstrual-dark: var(--p-menstrual-tint);
+  --color-phase-follicular: var(--p-sage);
+  --color-phase-follicular-light: var(--p-sage);
+  --color-phase-follicular-dark: var(--p-sage-tint);
+  --color-phase-ovulation: var(--p-sage);
+  --color-phase-ovulation-light: var(--p-sage);
+  --color-phase-ovulation-dark: var(--p-sage-tint);
+  --color-phase-luteal: var(--luna-primary);
+  --color-phase-luteal-light: var(--luna-primary);
+  --color-phase-luteal-dark: var(--p-sage-tint);
 
-  /* Ovulation — Full Moon */
-  --color-phase-ovulation: #f5c842;
-  --color-phase-ovulation-light: #ffd966;
-  --color-phase-ovulation-dark: #d4a017;
-
-  /* Luteal — Waning */
-  --color-phase-luteal: #7b4b94;
-  --color-phase-luteal-light: #9b6bb4;
-  --color-phase-luteal-dark: #2e1a47;
-
-  /* Glow effects */
-  --color-glow-gold: rgba(245, 200, 66, 0.3);
-  --color-glow-purple: rgba(123, 75, 148, 0.3);
-  --color-glow-blue: rgba(74, 144, 217, 0.3);
-  --color-glow-red: rgba(139, 26, 74, 0.3);
-
-  /* Fonts */
-  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
   --font-mono: 'Cascadia Code', 'Fira Code', ui-monospace, monospace;
 }
 
-/* ============================================
-   Theme tokens — dark (default) and light.
-   <html data-theme="light|dark"> is set by lib/theme.ts.
-   ============================================ */
 :root,
-html[data-theme='dark'] {
-  color-scheme: dark;
-  --luna-bg: #0f0a1a;
-  --luna-bg-rgb: 15, 10, 26;
-  --luna-surface: #1a1128;
-  --luna-surface-light: #251a38;
-  --luna-border: #2e1f4a;
-  --luna-fill: rgba(255, 255, 255, 0.06);
-  --luna-line: rgba(255, 255, 255, 0.1);
-  --luna-text: #e8e0f0;
-  --luna-text-muted: #9b8fb8;
-  --luna-text-dim: #6b5f82;
-  --glass-bg: rgba(26, 17, 40, 0.6);
-  --glass-bg-light: rgba(37, 26, 56, 0.4);
-  --glass-border: rgba(255, 255, 255, 0.06);
-  --star-rgb: 255, 255, 255;
-  --star-opacity: 1;
-}
-
 html[data-theme='light'] {
   color-scheme: light;
-  --luna-bg: #f7f3fb;
-  --luna-bg-rgb: 247, 243, 251;
-  --luna-surface: #ffffff;
-  --luna-surface-light: #ece5f5;
-  --luna-border: #ddd2ec;
-  --luna-fill: rgba(60, 40, 90, 0.06);
-  --luna-line: rgba(60, 40, 90, 0.14);
-  --luna-text: #2a1d3e;
-  --luna-text-muted: #5f5278;
-  --luna-text-dim: #7a6d92;
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-bg-light: rgba(255, 255, 255, 0.5);
-  --glass-border: rgba(60, 40, 90, 0.1);
-  --star-rgb: 90, 60, 130;
-  --star-opacity: 0.5;
+  --luna-bg: #fcfbf9;
+  --luna-bg-rgb: 252, 251, 249;
+  --luna-surface: #f6f3ee;
+  --luna-surface-light: #efebe6;
+  --luna-border: #dcd6cd;
+  --luna-fill: rgba(40, 38, 35, 0.05);
+  --luna-line: #dcd6cd;
+  --luna-text: #282623;
+  --luna-text-muted: #605d56;
+  --luna-text-dim: #6f6b63;
+  --luna-primary: #282623;
+  --luna-on-primary: #fcfbf9;
+  --p-menstrual: #9a564c;
+  --p-menstrual-tint: #e9d3cd;
+  --p-sage: #5e6549;
+  --p-sage-tint: #dfe2d6;
+  --glass-bg: #f6f3ee;
+  --glass-border: #dcd6cd;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --luna-bg: #282623;
+  --luna-bg-rgb: 40, 38, 35;
+  --luna-surface: #302e2a;
+  --luna-surface-light: #3a3833;
+  --luna-border: #47443e;
+  --luna-fill: rgba(255, 255, 255, 0.06);
+  --luna-line: #47443e;
+  --luna-text: #fcfbf9;
+  --luna-text-muted: #b9b5ac;
+  --luna-text-dim: #9c978d;
+  --luna-primary: #fcfbf9;
+  --luna-on-primary: #282623;
+  --p-menstrual: #d9998f;
+  --p-menstrual-tint: #4a3733;
+  --p-sage: #a9b08f;
+  --p-sage-tint: #3d4034;
+  --glass-bg: #302e2a;
+  --glass-border: #47443e;
 }
 
 /* ============================================
@@ -110,27 +103,6 @@ body {
     sans-serif;
   min-height: 100dvh;
   overflow-x: hidden;
-}
-
-/* Subtle star-field background */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(1px 1px at 20% 30%, rgba(var(--star-rgb), 0.15), transparent),
-    radial-gradient(1px 1px at 40% 70%, rgba(var(--star-rgb), 0.1), transparent),
-    radial-gradient(1px 1px at 60% 20%, rgba(var(--star-rgb), 0.12), transparent),
-    radial-gradient(1px 1px at 80% 50%, rgba(var(--star-rgb), 0.08), transparent),
-    radial-gradient(1.5px 1.5px at 10% 80%, rgba(var(--star-rgb), 0.18), transparent),
-    radial-gradient(1px 1px at 70% 90%, rgba(var(--star-rgb), 0.06), transparent),
-    radial-gradient(1.5px 1.5px at 90% 10%, rgba(var(--star-rgb), 0.14), transparent),
-    radial-gradient(1px 1px at 50% 50%, rgba(var(--star-rgb), 0.1), transparent),
-    radial-gradient(1px 1px at 30% 60%, rgba(var(--star-rgb), 0.07), transparent),
-    radial-gradient(1.5px 1.5px at 85% 35%, rgba(var(--star-rgb), 0.11), transparent);
-  opacity: var(--star-opacity);
-  pointer-events: none;
-  z-index: 0;
 }
 
 /* ============================================
@@ -228,17 +200,9 @@ body::before {
 /* ============================================
    Glass Morphism
    ============================================ */
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
-}
-
+.glass,
 .glass-light {
-  background: var(--glass-bg-light);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--glass-bg);
   border: 1px solid var(--glass-border);
 }
 
@@ -265,8 +229,8 @@ body::before {
    Selection
    ============================================ */
 ::selection {
-  background: rgba(123, 75, 148, 0.4);
-  color: #f5c842;
+  background: rgba(129, 135, 107, 0.35);
+  color: inherit;
 }
 
 /* iOS standalone uses a translucent status bar with white text, so keep a dark
@@ -278,7 +242,7 @@ html[data-theme='light']::before {
   left: 0;
   right: 0;
   height: env(safe-area-inset-top);
-  background: #0f0a1a;
+  background: #282623;
   z-index: 200;
   pointer-events: none;
 }

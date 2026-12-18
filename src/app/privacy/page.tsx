@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <div className="max-w-lg mx-auto px-6 pt-10 pb-16 text-luna-text">
       <Link href="/" className="text-xs text-luna-text-muted">
-        ← Volver
+        Volver
       </Link>
       <h1 className="text-2xl font-bold mt-4">Privacidad</h1>
       <p className="text-sm text-luna-text-muted mt-2">

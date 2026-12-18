@@ -1,14 +1,11 @@
 /**
  * @module CycleCalendar
  *
- * Month-view calendar with phase overlay, period/fertile markers
- * and animated month transitions.
- *
- * Each day cell is colour-coded:
- * - **Pink** background for period days.
- * - **Gold ring** for today.
- * - **Subtle gold** background for fertile window days.
- * - **Phase dot** below each day number.
+ * Month-view calendar, flat and quiet:
+ * - period days get a clay tint,
+ * - fertile days a dashed sage ring,
+ * - today is a filled circle,
+ * - days with a saved log carry a small dot.
  *
  * Props accept the user’s cycle parameters.
  * An optional `onDayClick` callback enables navigation.
@@ -17,7 +14,6 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   format,
   startOfMonth,
@@ -27,11 +23,9 @@ import {
   addMonths,
   subMonths,
   isSameDay,
-  parseISO,
 } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { CyclePhase } from '@/types';
-import { getPhaseForDay, isDateInPeriod, isDateFertile } from '@/lib/cycle-engine';
+import { isDateInPeriod, isDateFertile } from '@/lib/cycle-engine';
 
 export interface CycleCalendarProps {
   lastPeriodStart: string;
@@ -47,14 +41,10 @@ export interface CycleCalendarProps {
   onMonthChange?: (monthStart: string, monthEnd: string) => void;
 }
 
-const WEEKDAYS = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'];
+const WEEKDAYS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 
-const PHASE_DOT_COLORS: Record<CyclePhase, string> = {
-  menstrual: '#B8366E',
-  follicular: '#4A90D9',
-  ovulation: '#F5C842',
-  luteal: '#7B4B94',
-};
+const NAV_BTN =
+  'w-11 h-11 rounded-full flex items-center justify-center text-luna-text-muted hover:text-luna-text';
 
 export default function CycleCalendar({
   lastPeriodStart,
@@ -89,139 +79,125 @@ export default function CycleCalendar({
 
   const getDayInfo = (date: Date) => {
     const dateStr = format(date, 'yyyy-MM-dd');
-    const isToday = isSameDay(date, today);
-    const isPeriod = isDateInPeriod(dateStr, lastPeriodStart, periodLength, cycleLength);
-    const isFertile = isDateFertile(dateStr, lastPeriodStart, cycleLength);
-
-    // Calculate what phase this day would be in
-    const dayDiff = Math.floor(
-      (date.getTime() - parseISO(lastPeriodStart).getTime()) / (1000 * 60 * 60 * 24),
-    );
-    const cycleDayForThisDate = (((dayDiff % cycleLength) + cycleLength) % cycleLength) + 1;
-    const phase = getPhaseForDay(cycleDayForThisDate, cycleLength);
-
-    return { dateStr, isToday, isPeriod, isFertile, phase, cycleDayForThisDate };
+    return {
+      dateStr,
+      isToday: isSameDay(date, today),
+      isPeriod: isDateInPeriod(dateStr, lastPeriodStart, periodLength, cycleLength),
+      isFertile: isDateFertile(dateStr, lastPeriodStart, cycleLength),
+    };
   };
 
   return (
-    <div className="glass rounded-3xl p-5">
+    <div>
       {/* Header */}
-      <div className="flex items-center justify-between mb-5">
-        <motion.button
-          onClick={() => setCurrentMonth(subMonths(currentMonth, 1))}
-          className="w-10 h-10 rounded-full bg-luna-surface-light/50 flex items-center justify-center text-luna-text-muted hover:text-luna-text transition-colors"
-          whileTap={{ scale: 0.9 }}
-        >
-          ←
-        </motion.button>
-        <h3 className="text-lg font-semibold capitalize text-luna-text">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="font-serif font-light text-[32px] leading-tight capitalize">
           {format(currentMonth, 'MMMM yyyy', { locale: es })}
-        </h3>
-        <motion.button
-          onClick={() => setCurrentMonth(addMonths(currentMonth, 1))}
-          className="w-10 h-10 rounded-full bg-luna-surface-light/50 flex items-center justify-center text-luna-text-muted hover:text-luna-text transition-colors"
-          whileTap={{ scale: 0.9 }}
-        >
-          →
-        </motion.button>
+        </h2>
+        <div className="flex">
+          <button
+            type="button"
+            aria-label="Mes anterior"
+            onClick={() => setCurrentMonth(subMonths(currentMonth, 1))}
+            className={NAV_BTN}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              aria-hidden="true"
+            >
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            aria-label="Mes siguiente"
+            onClick={() => setCurrentMonth(addMonths(currentMonth, 1))}
+            className={NAV_BTN}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              aria-hidden="true"
+            >
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       {/* Weekday headers */}
-      <div className="grid grid-cols-7 gap-1 mb-2">
+      <div className="grid grid-cols-7 mb-2">
         {WEEKDAYS.map((day) => (
-          <div key={day} className="text-center text-xs font-medium text-luna-text-dim py-1">
+          <div key={day} className="text-center text-xs text-luna-text-muted py-1">
             {day}
           </div>
         ))}
       </div>
 
       {/* Calendar grid */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={format(currentMonth, 'yyyy-MM')}
-          className="grid grid-cols-7 gap-1"
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -20 }}
-          transition={{ duration: 0.2 }}
-        >
-          {/* Leading blanks */}
-          {Array.from({ length: days.leadingBlanks }).map((_, i) => (
-            <div key={`blank-${i}`} className="h-11" />
-          ))}
+      <div className="grid grid-cols-7 gap-y-1">
+        {Array.from({ length: days.leadingBlanks }).map((_, i) => (
+          <div key={`blank-${i}`} className="h-11" />
+        ))}
 
-          {/* Days */}
-          {days.allDays.map((date) => {
-            const info = getDayInfo(date);
-            const dotColor = PHASE_DOT_COLORS[info.phase];
-            const hasLog = logged.has(info.dateStr);
+        {days.allDays.map((date) => {
+          const info = getDayInfo(date);
+          const hasLog = logged.has(info.dateStr);
 
-            return (
-              <motion.button
-                key={info.dateStr}
-                onClick={() => onDayClick?.(info.dateStr)}
-                aria-label={`${format(date, "d 'de' MMMM", { locale: es })}${hasLog ? ', con registro' : ''}`}
-                data-logged={hasLog || undefined}
-                className={`relative h-11 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all duration-200 ${
-                  info.isToday ? 'ring-2 ring-phase-ovulation/60' : ''
-                } ${
-                  info.isPeriod
-                    ? 'bg-phase-menstrual/20'
+          return (
+            <button
+              key={info.dateStr}
+              type="button"
+              onClick={() => onDayClick?.(info.dateStr)}
+              aria-label={`${format(date, "d 'de' MMMM", { locale: es })}${hasLog ? ', con registro' : ''}`}
+              data-logged={hasLog || undefined}
+              className={`relative mx-auto w-11 h-11 rounded-full flex items-center justify-center text-sm box-border ${
+                info.isToday
+                  ? 'bg-luna-primary text-luna-on-primary font-medium'
+                  : info.isPeriod
+                    ? 'bg-phase-menstrual-dark text-luna-text'
                     : info.isFertile
-                      ? 'bg-phase-ovulation/10'
-                      : 'hover:bg-luna-surface-light/30'
-                }`}
-                whileTap={{ scale: 0.9 }}
-              >
+                      ? 'border border-dashed border-phase-ovulation text-luna-text'
+                      : 'text-luna-text'
+              }`}
+            >
+              {format(date, 'd')}
+              {hasLog && (
                 <span
-                  className={`text-sm ${
-                    info.isToday
-                      ? 'font-bold text-phase-ovulation'
-                      : info.isPeriod
-                        ? 'text-phase-menstrual-light font-medium'
-                        : 'text-luna-text-muted'
+                  aria-hidden="true"
+                  className={`absolute bottom-1 w-1 h-1 rounded-full ${
+                    info.isToday ? 'bg-luna-on-primary' : 'bg-phase-ovulation'
                   }`}
-                >
-                  {format(date, 'd')}
-                </span>
-                {hasLog && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-1 right-1.5 w-1.5 h-1.5 rounded-full bg-luna-text"
-                  />
-                )}
-                <div
-                  className="w-1 h-1 rounded-full"
-                  style={{ backgroundColor: dotColor, opacity: 0.6 }}
                 />
-              </motion.button>
-            );
-          })}
-        </motion.div>
-      </AnimatePresence>
+              )}
+            </button>
+          );
+        })}
+      </div>
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mt-5 pt-4 border-t border-luna-border/50">
-        <div className="flex items-center gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-phase-menstrual" />
-          <span className="text-[10px] text-luna-text-dim">Periodo</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-phase-ovulation" />
-          <span className="text-[10px] text-luna-text-dim">Fértil</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-phase-follicular" />
-          <span className="text-[10px] text-luna-text-dim">Folicular</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-phase-luteal" />
-          <span className="text-[10px] text-luna-text-dim">Lútea</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div className="w-1.5 h-1.5 rounded-full bg-luna-text" />
-          <span className="text-[10px] text-luna-text-dim">Con registro</span>
-        </div>
+      <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-sm text-luna-text-muted">
+        <span className="flex items-center gap-2">
+          <span className="w-3 h-3 rounded-full bg-phase-menstrual-dark border border-phase-menstrual/40" />
+          Periodo
+        </span>
+        <span className="flex items-center gap-2">
+          <span className="w-3 h-3 rounded-full border border-dashed border-phase-ovulation" />
+          Días fértiles
+        </span>
+        <span className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-phase-ovulation" />
+          Con registro
+        </span>
       </div>
     </div>
   );

@@ -34,10 +34,7 @@ export default function InstallHint() {
   };
 
   return (
-    <div className="glass rounded-2xl p-4 w-full mb-4 flex items-start gap-3" role="note">
-      <span className="text-xl" aria-hidden="true">
-        📲
-      </span>
+    <div className="glass rounded-lg p-4 w-full mb-4 flex items-start gap-3" role="note">
       <p className="text-xs text-luna-text-muted leading-relaxed flex-1">
         Instala {APP_NAME} en tu iPhone: pulsa <strong>Compartir</strong> y luego{' '}
         <strong>Añadir a pantalla de inicio</strong>. Así se abre como una app y podrás recibir
@@ -47,9 +44,9 @@ export default function InstallHint() {
         type="button"
         onClick={dismiss}
         aria-label="Cerrar sugerencia"
-        className="text-luna-text-dim text-sm px-1"
+        className="text-luna-text-muted text-xs px-1 min-h-11"
       >
-        ✕
+        Cerrar
       </button>
     </div>
   );

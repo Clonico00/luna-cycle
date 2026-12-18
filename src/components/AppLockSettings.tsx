@@ -93,8 +93,8 @@ export default function AppLockSettings() {
   };
 
   return (
-    <div data-tour="lock" className="glass rounded-3xl p-5 mb-6">
-      <h3 className="text-sm font-semibold text-luna-text">🔒 Bloqueo de la app</h3>
+    <div data-tour="lock" className="glass rounded-xl p-5 mb-6">
+      <h3 className="text-sm font-semibold text-luna-text">Bloqueo de la app</h3>
       <p className="text-xs text-luna-text-dim mt-1">
         Protege tus datos con un PIN de 4 dígitos
         {biometric ? ' y, si quieres, Face ID o huella' : ''}. Solo se guarda en este dispositivo.
@@ -109,7 +109,7 @@ export default function AppLockSettings() {
                 setMessage(null);
                 setMode('new');
               }}
-              className="w-full py-2.5 rounded-xl text-sm font-medium bg-phase-luteal text-white"
+              className="w-full py-2.5 rounded-xl text-sm font-medium bg-luna-primary text-luna-on-primary"
             >
               Activar bloqueo
             </button>

@@ -8,10 +8,13 @@
 export type ThemePreference = 'system' | 'light' | 'dark';
 export type ResolvedTheme = 'light' | 'dark';
 
+/** Light is the default; carbon (dark) and automatic are opt-in. */
+export const DEFAULT_THEME: ThemePreference = 'light';
+
 export const THEME_STORAGE_KEY = 'lunara-theme';
 export const THEME_COLORS: Record<ResolvedTheme, string> = {
-  dark: '#0F0A1A',
-  light: '#F7F3FB',
+  dark: '#282623',
+  light: '#FCFBF9',
 };
 
 export function isThemePreference(value: unknown): value is ThemePreference {
@@ -21,9 +24,9 @@ export function isThemePreference(value: unknown): value is ThemePreference {
 export function readThemePreference(): ThemePreference {
   try {
     const raw = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return isThemePreference(raw) ? raw : 'system';
+    return isThemePreference(raw) ? raw : DEFAULT_THEME;
   } catch {
-    return 'system';
+    return DEFAULT_THEME;
   }
 }
 
@@ -73,4 +76,4 @@ export function subscribeThemePreference(listener: () => void): () => void {
  * Inline script run before first paint so there is no dark flash for people
  * using the light theme. Keep it tiny and dependency-free.
  */
-export const THEME_INIT_SCRIPT = `(function(){try{var p=localStorage.getItem('${THEME_STORAGE_KEY}');var l=p==='light'||((p!=='dark')&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.setAttribute('data-theme',l?'light':'dark');}catch(e){}})();`;
+export const THEME_INIT_SCRIPT = `(function(){try{var p=localStorage.getItem('${THEME_STORAGE_KEY}');var l=p==='dark'?false:(p==='system'?!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches):true);document.documentElement.setAttribute('data-theme',l?'light':'dark');}catch(e){}})();`;

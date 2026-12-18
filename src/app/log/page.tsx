@@ -3,7 +3,6 @@
 import { Suspense, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { motion } from 'framer-motion';
 import SymptomLogger from '@/components/SymptomLogger';
 import { useUser } from '@/context/UserContext';
 import { useDayLog } from '@/hooks/useDayLog';
@@ -43,41 +42,26 @@ function LogContent() {
   }, [fetchLog, date]);
 
   return (
-    <div className="max-w-lg mx-auto px-4 pt-8">
-      <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
-        <h1 className="text-xl font-bold text-luna-text">
-          {isToday ? 'Registro diario' : `Registro del ${formatDateEs(date, "d 'de' MMMM")}`}
-        </h1>
-        <p className="text-sm text-luna-text-muted mt-1">
-          {phaseInfo.emoji} {phaseInfo.name} — Día {cycleDay}
+    <div className="max-w-lg mx-auto px-6 pt-4">
+      <div className="mb-8">
+        <p className="text-xs uppercase tracking-[0.14em] text-luna-text-muted">
+          {isToday ? 'Hoy' : formatDateEs(date, "d 'de' MMMM")} · {phaseInfo.label}, día {cycleDay}
         </p>
         {!isToday && (
-          <div className="mt-3 flex gap-4 text-xs">
-            <Link href="/calendar" className="text-luna-text-muted underline underline-offset-2">
-              ← Volver al calendario
+          <div className="mt-2 flex gap-5 text-sm text-luna-text-muted">
+            <Link href="/calendar" className="min-h-11 inline-flex items-center">
+              Volver al calendario
             </Link>
-            <Link href="/log" className="text-luna-text-muted underline underline-offset-2">
+            <Link href="/log" className="min-h-11 inline-flex items-center">
               Ir a hoy
             </Link>
           </div>
         )}
-      </motion.div>
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        data-tour="log-form"
-        className="glass rounded-3xl p-5"
-      >
+      <div data-tour="log-form">
         {loading ? (
-          <div className="flex items-center justify-center py-12">
-            <motion.div
-              className="w-8 h-8 rounded-full border-2 border-phase-luteal border-t-transparent"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-            />
-          </div>
+          <p className="py-12 text-center text-sm text-luna-text-muted">Cargando…</p>
         ) : (
           <SymptomLogger
             key={date}
@@ -95,7 +79,7 @@ function LogContent() {
             }
           />
         )}
-      </motion.div>
+      </div>
     </div>
   );
 }

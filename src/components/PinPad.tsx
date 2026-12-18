@@ -29,7 +29,7 @@ export default function PinPad({ title, subtitle, error, disabled, onComplete }:
   };
 
   const keyClass =
-    'h-14 rounded-2xl text-xl font-medium text-luna-text bg-luna-surface/70 border border-luna-border active:bg-luna-surface-light disabled:opacity-40';
+    'h-14 rounded-lg text-xl font-medium text-luna-text bg-luna-surface/70 border border-luna-border active:bg-luna-surface-light disabled:opacity-40';
 
   return (
     <div className="w-full max-w-xs mx-auto text-center">

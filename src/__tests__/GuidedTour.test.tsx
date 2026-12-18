@@ -62,7 +62,7 @@ describe('GuidedTour', () => {
 
   it('spotlights the real element of the step', async () => {
     const target = document.createElement('div');
-    target.setAttribute('data-tour', 'moon');
+    target.setAttribute('data-tour', 'day');
     target.scrollIntoView = vi.fn();
     target.getBoundingClientRect = () =>
       ({ top: 120, left: 40, width: 200, height: 200, bottom: 320, right: 240 }) as DOMRect;
@@ -74,8 +74,8 @@ describe('GuidedTour', () => {
       await new Promise((r) => setTimeout(r, 20));
     });
 
-    expect(screen.getByText('Tu luna de hoy')).toBeInTheDocument();
-    const spot = document.querySelector<HTMLElement>('[aria-hidden="true"].rounded-2xl');
+    expect(screen.getByText('Tu día de hoy')).toBeInTheDocument();
+    const spot = document.querySelector<HTMLElement>('[aria-hidden="true"].rounded-lg');
     expect(spot).not.toBeNull();
     expect(spot!.style.top).toBe('112px'); // 120 - padding 8
     target.remove();

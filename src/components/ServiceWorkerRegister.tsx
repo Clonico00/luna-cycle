@@ -37,7 +37,7 @@ export default function ServiceWorkerRegister() {
   return (
     <div
       role="status"
-      className="fixed top-0 inset-x-0 z-50 bg-phase-luteal/90 text-white text-xs text-center py-1.5 pt-[max(0.375rem,env(safe-area-inset-top))]"
+      className="fixed top-0 inset-x-0 z-50 bg-luna-primary text-luna-on-primary text-xs text-center py-1.5 pt-[max(0.375rem,env(safe-area-inset-top))]"
     >
       Sin conexión — los cambios no se guardarán hasta que vuelvas a estar en línea
     </div>

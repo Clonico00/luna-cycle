@@ -49,14 +49,7 @@ export default function LoginPage() {
       >
         {/* Logo */}
         <div className="text-center mb-10">
-          <motion.div
-            className="text-6xl mb-4"
-            animate={{ scale: [1, 1.05, 1] }}
-            transition={{ duration: 4, repeat: Infinity }}
-          >
-            🌙
-          </motion.div>
-          <h1 className="text-3xl font-bold text-luna-text">Lunara</h1>
+          <h1 className="font-serif font-light text-4xl text-luna-text">Lunara</h1>
           <p className="text-sm text-luna-text-muted mt-2">{APP_TAGLINE}</p>
         </div>
 
@@ -65,7 +58,7 @@ export default function LoginPage() {
             <motion.form
               key="form"
               onSubmit={handleSubmit}
-              className="glass rounded-3xl p-6 space-y-5"
+              className="glass rounded-xl p-6 space-y-5"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, y: -20 }}
@@ -93,7 +86,7 @@ export default function LoginPage() {
               <motion.button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 rounded-2xl font-semibold text-sm bg-linear-to-r from-phase-luteal to-phase-follicular text-white shadow-lg shadow-phase-luteal/20 disabled:opacity-50"
+                className="w-full py-3.5 rounded-lg font-semibold text-sm bg-luna-primary text-luna-on-primary shadow-lg shadow-phase-luteal/20 disabled:opacity-50"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -117,17 +110,10 @@ export default function LoginPage() {
           ) : (
             <motion.div
               key="sent"
-              className="glass rounded-3xl p-8 text-center"
+              className="glass rounded-xl p-8 text-center"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
             >
-              <motion.div
-                className="text-5xl mb-4"
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              >
-                ✉️
-              </motion.div>
               <h2 className="text-lg font-bold text-luna-text mb-2">¡Revisa tu email!</h2>
               <p className="text-sm text-luna-text-muted mb-4">
                 Te hemos enviado un enlace de acceso a{' '}

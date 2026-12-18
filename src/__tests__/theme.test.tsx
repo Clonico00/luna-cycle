@@ -38,11 +38,11 @@ describe('theme helpers', () => {
     expect(resolveTheme('light', false)).toBe('light');
   });
 
-  it('only accepts known preferences and defaults to system', () => {
+  it('only accepts known preferences and defaults to light', () => {
     expect(isThemePreference('light')).toBe(true);
     expect(isThemePreference('neon')).toBe(false);
     window.localStorage.setItem(THEME_STORAGE_KEY, 'neon');
-    expect(readThemePreference()).toBe('system');
+    expect(readThemePreference()).toBe('light');
   });
 
   it('writes data-theme on <html>', () => {
@@ -61,7 +61,7 @@ describe('ThemeSettings', () => {
     expect(document.documentElement.getAttribute('data-theme')).toBe('light');
     expect(screen.getByRole('radio', { name: /Claro/ })).toHaveAttribute('aria-checked', 'true');
 
-    fireEvent.click(screen.getByRole('radio', { name: /Oscuro/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /Carbón/ }));
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
   });
 });

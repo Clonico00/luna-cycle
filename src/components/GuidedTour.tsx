@@ -23,25 +23,25 @@ export const TOUR_STEPS: TourStep[] = [
   {
     route: '/',
     title: `Bienvenida a ${APP_NAME}`,
-    text: 'Una app sencilla: tu ciclo contado como las fases de la luna. Te lo enseño en medio minuto.',
+    text: 'Una app sencilla para seguir tu ciclo, con las fases de la luna. Te lo enseño en medio minuto.',
   },
   {
     route: '/',
-    target: 'moon',
-    title: 'Tu luna de hoy',
-    text: 'Cambia de forma según la fase en la que estás, y debajo ves cuánto falta para tu próximo periodo.',
+    target: 'day',
+    title: 'Tu día de hoy',
+    text: 'Aquí ves en qué día y fase del ciclo estás y cuánto falta para tu próximo periodo.',
   },
   {
     route: '/',
     target: 'period',
     title: 'Tu periodo, en un toque',
-    text: 'Cuando te llegue, pulsa "Mi periodo empezó hoy". Si se te pasó, elige otro día. Las predicciones se ajustan a ti.',
+    text: 'Cuando te llegue, pulsa "Ha empezado hoy". Si se te pasó, elige otro día. Las predicciones se ajustan a ti.',
   },
   {
     route: '/',
     target: 'nav',
     title: 'Todo lo demás',
-    text: 'En Registro anotas cómo te sientes, en Calendario ves y corriges tus días, y en Perfil activas los avisos.',
+    text: 'En Fases ves la luna de cada día del ciclo, en Calendario revisas y corriges tus días, y en Ajustes activas los avisos. Desde Hoy anotas cómo te sientes.',
   },
   {
     route: '/',
@@ -51,7 +51,7 @@ export const TOUR_STEPS: TourStep[] = [
   {
     route: '/',
     title: '¡Todo listo!',
-    text: 'Puedes repetir esta visita cuando quieras desde Perfil.',
+    text: 'Puedes repetir esta visita cuando quieras desde Ajustes.',
   },
 ];
 
@@ -220,7 +220,7 @@ export default function GuidedTour() {
       {rect ? (
         <div
           aria-hidden="true"
-          className="fixed rounded-2xl pointer-events-none transition-all duration-300"
+          className="fixed rounded-lg pointer-events-none transition-all duration-300"
           style={{
             top: rect.top - SPOT_PADDING,
             left: rect.left - SPOT_PADDING,
@@ -244,7 +244,7 @@ export default function GuidedTour() {
       </button>
 
       <div
-        className="fixed z-[71] rounded-3xl p-5 bg-luna-surface border border-luna-border shadow-2xl"
+        className="fixed z-[71] rounded-xl p-5 bg-luna-surface border border-luna-border shadow-2xl"
         style={{
           top: cardTop,
           left: cardLeft,
@@ -265,7 +265,7 @@ export default function GuidedTour() {
             <button
               type="button"
               onClick={() => setIndex(index - 1)}
-              className="flex-1 py-2.5 rounded-2xl text-sm text-luna-text-muted border border-luna-border"
+              className="flex-1 py-2.5 rounded-lg text-sm text-luna-text-muted border border-luna-border"
             >
               Atrás
             </button>
@@ -273,7 +273,7 @@ export default function GuidedTour() {
           <button
             type="button"
             onClick={isLast ? finish : () => setIndex(index + 1)}
-            className="flex-1 py-2.5 rounded-2xl font-semibold text-sm bg-linear-to-r from-phase-luteal to-phase-follicular text-white"
+            className="flex-1 py-2.5 rounded-lg font-semibold text-sm bg-luna-primary text-luna-on-primary"
           >
             {isLast ? '¡Empezar!' : 'Siguiente'}
           </button>

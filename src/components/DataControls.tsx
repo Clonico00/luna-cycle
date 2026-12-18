@@ -78,7 +78,7 @@ export default function DataControls() {
   };
 
   return (
-    <div className="glass rounded-3xl p-5 mb-6 space-y-3">
+    <div className="glass rounded-xl p-5 mb-6 space-y-3">
       <h3 className="text-sm font-semibold text-luna-text">Tus datos</h3>
 
       <button

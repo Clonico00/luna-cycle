@@ -135,8 +135,11 @@ export interface PhaseInfo {
   phase: CyclePhase;
   moon: MoonPhase;
   name: string;
+  /** Plain name shown in the UI: Menstrual, Folicular, Ovulación, Lútea. */
+  label: string;
+  /** One calm sentence about the phase. */
+  summary: string;
   season: string;
-  emoji: string;
   dayRange: [number, number];
   color: string;
   gradientFrom: string;

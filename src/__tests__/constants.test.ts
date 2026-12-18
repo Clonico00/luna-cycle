@@ -16,7 +16,8 @@ describe('constants', () => {
         expect(phase.moon).toBeDefined();
         expect(phase.name).toBeTruthy();
         expect(phase.season).toBeTruthy();
-        expect(phase.emoji).toBeTruthy();
+        expect(phase.label).toBeTruthy();
+        expect(phase.summary).toBeTruthy();
         expect(phase.color).toMatch(/^#/);
         expect(phase.gradientFrom).toMatch(/^#/);
         expect(phase.gradientTo).toMatch(/^#/);

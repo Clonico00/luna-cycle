@@ -6,17 +6,14 @@ import { APP_NAME, APP_TAGLINE } from '@/lib/brand';
 
 const POINTS = [
   {
-    icon: '🌙',
-    title: 'Tu ciclo, contado en lunas',
-    text: 'Luna nueva, creciente, llena y menguante: de un vistazo sabes en qué punto estás y cuándo llega tu próximo periodo.',
+    title: 'Tu ciclo, en las fases de la luna',
+    text: 'De un vistazo sabes en qué día y fase estás y cuándo llega tu próximo periodo. Puedes ver cómo cambia la luna cada día.',
   },
   {
-    icon: '⚡',
     title: 'Un toque y listo',
     text: 'Registra tu periodo en un segundo, corrige días pasados cuando quieras y recibe avisos antes de que llegue.',
   },
   {
-    icon: '🔒',
     title: 'Tuyo y privado',
     text: 'Sin anuncios ni venta de datos. Puedes descargar o borrar todo cuando quieras.',
   },
@@ -26,16 +23,8 @@ const POINTS = [
 export default function Welcome() {
   return (
     <div className="flex flex-col items-center px-6 pt-14 pb-10 max-w-lg mx-auto">
-      <motion.div
-        className="text-7xl"
-        animate={{ scale: [1, 1.05, 1] }}
-        transition={{ duration: 4, repeat: Infinity }}
-        aria-hidden="true"
-      >
-        🌙
-      </motion.div>
       <motion.h1
-        className="text-4xl font-bold text-luna-text mt-5"
+        className="font-serif font-light text-5xl text-luna-text mt-5"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
       >
@@ -47,14 +36,11 @@ export default function Welcome() {
         {POINTS.map((p, i) => (
           <motion.div
             key={p.title}
-            className="glass rounded-3xl p-5 flex gap-4"
+            className="glass rounded-xl p-5 flex gap-4"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 + i * 0.1 }}
           >
-            <span className="text-2xl" aria-hidden="true">
-              {p.icon}
-            </span>
             <div>
               <h2 className="text-sm font-semibold text-luna-text">{p.title}</h2>
               <p className="text-xs text-luna-text-muted leading-relaxed mt-1">{p.text}</p>
@@ -65,7 +51,7 @@ export default function Welcome() {
 
       <Link
         href="/auth/login"
-        className="mt-8 w-full text-center py-3.5 rounded-2xl font-semibold text-sm bg-linear-to-r from-phase-luteal to-phase-follicular text-white"
+        className="mt-8 w-full text-center py-3.5 rounded-lg font-semibold text-sm bg-luna-primary text-luna-on-primary"
       >
         Empezar
       </Link>

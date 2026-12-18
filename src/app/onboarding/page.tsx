@@ -72,7 +72,7 @@ export default function OnboardingPage() {
         <div className="mb-8">
           <div className="h-1 bg-luna-surface rounded-full overflow-hidden">
             <motion.div
-              className="h-full bg-linear-to-r from-phase-luteal to-phase-ovulation rounded-full"
+              className="h-full bg-luna-primary rounded-full"
               animate={{ width: `${progress * 100}%` }}
               transition={{ duration: 0.5 }}
             />
@@ -87,13 +87,12 @@ export default function OnboardingPage() {
           {step === 'name' && (
             <motion.div
               key="name"
-              className="glass rounded-3xl p-6"
+              className="glass rounded-xl p-6"
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -50 }}
             >
               <div className="text-center mb-6">
-                <span className="text-4xl mb-3 block">🌙</span>
                 <h2 className="text-xl font-bold text-luna-text">Bienvenida a Lunara</h2>
                 <p className="text-sm text-luna-text-muted mt-1">¿Cómo te llamas?</p>
               </div>
@@ -108,10 +107,10 @@ export default function OnboardingPage() {
               <motion.button
                 onClick={next}
                 disabled={!data.name.trim()}
-                className="w-full py-3.5 rounded-2xl font-semibold text-sm bg-linear-to-r from-phase-luteal to-phase-follicular text-white disabled:opacity-50"
+                className="w-full py-3.5 rounded-lg font-semibold text-sm bg-luna-primary text-luna-on-primary disabled:opacity-50"
                 whileTap={{ scale: 0.98 }}
               >
-                Continuar ✨
+                Continuar
               </motion.button>
             </motion.div>
           )}
@@ -120,13 +119,12 @@ export default function OnboardingPage() {
           {step === 'cycle' && (
             <motion.div
               key="cycle"
-              className="glass rounded-3xl p-6"
+              className="glass rounded-xl p-6"
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -50 }}
             >
               <div className="text-center mb-6">
-                <span className="text-4xl mb-3 block">🔄</span>
                 <h2 className="text-xl font-bold text-luna-text">Duración de tu ciclo</h2>
                 <p className="text-sm text-luna-text-muted mt-1">
                   ¿Cuántos días dura normalmente tu ciclo completo?
@@ -174,13 +172,13 @@ export default function OnboardingPage() {
               <div className="flex gap-3">
                 <button
                   onClick={back}
-                  className="flex-1 py-3 rounded-2xl text-sm text-luna-text-muted border border-luna-border"
+                  className="flex-1 py-3 rounded-lg text-sm text-luna-text-muted border border-luna-border"
                 >
                   Atrás
                 </button>
                 <motion.button
                   onClick={next}
-                  className="flex-1 py-3 rounded-2xl font-semibold text-sm bg-linear-to-r from-phase-luteal to-phase-follicular text-white"
+                  className="flex-1 py-3 rounded-lg font-semibold text-sm bg-luna-primary text-luna-on-primary"
                   whileTap={{ scale: 0.98 }}
                 >
                   Continuar
@@ -193,13 +191,12 @@ export default function OnboardingPage() {
           {step === 'period' && (
             <motion.div
               key="period"
-              className="glass rounded-3xl p-6"
+              className="glass rounded-xl p-6"
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -50 }}
             >
               <div className="text-center mb-6">
-                <span className="text-4xl mb-3 block">🌑</span>
                 <h2 className="text-xl font-bold text-luna-text">Duración de tu periodo</h2>
                 <p className="text-sm text-luna-text-muted mt-1">
                   ¿Cuántos días suele durar tu menstruación?
@@ -242,13 +239,13 @@ export default function OnboardingPage() {
               <div className="flex gap-3">
                 <button
                   onClick={back}
-                  className="flex-1 py-3 rounded-2xl text-sm text-luna-text-muted border border-luna-border"
+                  className="flex-1 py-3 rounded-lg text-sm text-luna-text-muted border border-luna-border"
                 >
                   Atrás
                 </button>
                 <motion.button
                   onClick={next}
-                  className="flex-1 py-3 rounded-2xl font-semibold text-sm bg-linear-to-r from-phase-luteal to-phase-follicular text-white"
+                  className="flex-1 py-3 rounded-lg font-semibold text-sm bg-luna-primary text-luna-on-primary"
                   whileTap={{ scale: 0.98 }}
                 >
                   Continuar
@@ -261,13 +258,12 @@ export default function OnboardingPage() {
           {step === 'lastPeriod' && (
             <motion.div
               key="lastPeriod"
-              className="glass rounded-3xl p-6"
+              className="glass rounded-xl p-6"
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -50 }}
             >
               <div className="text-center mb-6">
-                <span className="text-4xl mb-3 block">📅</span>
                 <h2 className="text-xl font-bold text-luna-text">Último periodo</h2>
                 <p className="text-sm text-luna-text-muted mt-1">
                   ¿Cuándo comenzó tu último periodo?
@@ -285,14 +281,14 @@ export default function OnboardingPage() {
               <div className="flex gap-3">
                 <button
                   onClick={back}
-                  className="flex-1 py-3 rounded-2xl text-sm text-luna-text-muted border border-luna-border"
+                  className="flex-1 py-3 rounded-lg text-sm text-luna-text-muted border border-luna-border"
                 >
                   Atrás
                 </button>
                 <motion.button
                   onClick={next}
                   disabled={!data.lastPeriodStart}
-                  className="flex-1 py-3 rounded-2xl font-semibold text-sm bg-linear-to-r from-phase-luteal to-phase-follicular text-white disabled:opacity-50"
+                  className="flex-1 py-3 rounded-lg font-semibold text-sm bg-luna-primary text-luna-on-primary disabled:opacity-50"
                   whileTap={{ scale: 0.98 }}
                 >
                   Continuar
@@ -305,21 +301,12 @@ export default function OnboardingPage() {
           {step === 'complete' && (
             <motion.div
               key="complete"
-              className="glass rounded-3xl p-6 text-center"
+              className="glass rounded-xl p-6 text-center"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
             >
-              <motion.div
-                className="text-6xl mb-4"
-                animate={{ rotate: [0, 10, -10, 0], scale: [1, 1.1, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              >
-                🌕
-              </motion.div>
               <h2 className="text-xl font-bold text-luna-text mb-2">¡Todo listo, {data.name}!</h2>
-              <p className="text-sm text-luna-text-muted mb-6">
-                Tu viaje lunar comienza ahora. Estamos listas para sincronizarnos con tu ciclo.
-              </p>
+              <p className="text-sm text-luna-text-muted mb-6">Ya puedes seguir tu ciclo.</p>
 
               <div className="space-y-2 mb-6 text-left">
                 <div className="flex justify-between text-xs px-2">
@@ -339,16 +326,16 @@ export default function OnboardingPage() {
               <div className="flex gap-3">
                 <button
                   onClick={back}
-                  className="flex-1 py-3 rounded-2xl text-sm text-luna-text-muted border border-luna-border"
+                  className="flex-1 py-3 rounded-lg text-sm text-luna-text-muted border border-luna-border"
                 >
                   Atrás
                 </button>
                 <motion.button
                   onClick={handleComplete}
-                  className="flex-1 py-3.5 rounded-2xl font-semibold text-sm bg-linear-to-r from-phase-ovulation to-phase-ovulation-light text-luna-bg shadow-lg shadow-phase-ovulation/20"
+                  className="flex-1 py-3.5 rounded-lg font-semibold text-sm bg-luna-primary text-luna-on-primary"
                   whileTap={{ scale: 0.98 }}
                 >
-                  Comenzar 🌙
+                  Comenzar
                 </motion.button>
               </div>
               {validationError && (

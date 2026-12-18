@@ -48,7 +48,7 @@ export default function SettingsPage() {
     <div className="max-w-lg mx-auto px-4 pt-8">
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
         <h1 className="text-xl font-bold text-luna-text">Configuración</h1>
-        <p className="text-sm text-luna-text-muted mt-1">Personaliza tu experiencia ⚙️</p>
+        <p className="text-sm text-luna-text-muted mt-1">Tu perfil y tus avisos</p>
       </motion.div>
 
       <motion.div
@@ -58,7 +58,7 @@ export default function SettingsPage() {
         transition={{ delay: 0.2 }}
       >
         {/* Profile */}
-        <div className="glass rounded-3xl p-5">
+        <div className="glass rounded-xl p-5">
           <h3 className="text-xs font-semibold text-luna-text-dim uppercase tracking-wider mb-4">
             Perfil
           </h3>
@@ -78,7 +78,7 @@ export default function SettingsPage() {
               <p className="text-sm text-luna-text-muted mb-3">No has iniciado sesión</p>
               <button
                 onClick={() => router.push('/auth/login')}
-                className="px-5 py-2 rounded-xl bg-linear-to-r from-phase-luteal to-phase-follicular text-white text-sm font-medium"
+                className="px-5 py-2 rounded-xl bg-luna-primary text-luna-on-primary text-sm font-medium"
               >
                 Iniciar sesión
               </button>
@@ -87,7 +87,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Cycle settings */}
-        <div className="glass rounded-3xl p-5">
+        <div className="glass rounded-xl p-5">
           <h3 className="text-xs font-semibold text-luna-text-dim uppercase tracking-wider mb-4">
             Ciclo
           </h3>
@@ -127,10 +127,10 @@ export default function SettingsPage() {
           {user && (
             <motion.button
               onClick={handleSave}
-              className="w-full mt-4 py-3 rounded-2xl font-semibold text-sm bg-linear-to-r from-phase-luteal to-phase-follicular text-white"
+              className="w-full mt-4 py-3 rounded-lg font-semibold text-sm bg-luna-primary text-luna-on-primary"
               whileTap={{ scale: 0.98 }}
             >
-              {saved ? '✨ Guardado' : 'Guardar cambios'}
+              {saved ? 'Guardado' : 'Guardar cambios'}
             </motion.button>
           )}
           {validationError && (
@@ -139,7 +139,7 @@ export default function SettingsPage() {
         </div>
 
         {/* About */}
-        <div className="glass rounded-3xl p-5">
+        <div className="glass rounded-xl p-5">
           <h3 className="text-xs font-semibold text-luna-text-dim uppercase tracking-wider mb-4">
             Acerca de
           </h3>
@@ -167,7 +167,7 @@ export default function SettingsPage() {
         {user && (
           <motion.button
             onClick={handleSignOut}
-            className="w-full py-3 rounded-2xl text-sm text-phase-menstrual-light border border-phase-menstrual/30 mb-8"
+            className="w-full py-3 rounded-lg text-sm text-phase-menstrual-light border border-phase-menstrual/30 mb-8"
             whileTap={{ scale: 0.98 }}
           >
             Cerrar sesión

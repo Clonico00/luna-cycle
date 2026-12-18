@@ -36,9 +36,6 @@ export default async function SharedPage({ params }: { params: Promise<{ token: 
   if (!view) {
     return (
       <div className="max-w-md mx-auto px-5 py-16 text-center">
-        <div className="text-5xl mb-4" aria-hidden="true">
-          🌙
-        </div>
         <h1 className="text-xl font-bold text-luna-text">Este enlace ya no está activo</h1>
         <p className="text-sm text-luna-text-muted mt-2">
           Puede que se haya desactivado o que todavía no haya datos. Pide un enlace nuevo a quien te
@@ -57,24 +54,19 @@ export default async function SharedPage({ params }: { params: Promise<{ token: 
         {APP_NAME} · compartido contigo
       </p>
       <h1 className="text-2xl font-bold text-luna-text text-center mt-2">
-        Hoy, {firstName} está en {phase.name}
+        Hoy, {firstName} está en fase {phase.label.toLowerCase()}
       </h1>
 
       <div
-        className="rounded-3xl p-6 mt-6 text-white"
+        className="rounded-xl p-6 mt-6 text-white"
         style={{
           background: `linear-gradient(135deg, ${phase.gradientFrom}, ${phase.gradientTo})`,
         }}
       >
         <div className="flex items-center gap-3">
-          <span className="text-5xl" aria-hidden="true">
-            {phase.emoji}
-          </span>
           <div>
-            <p className="text-lg font-bold">{phase.name}</p>
-            <p className="text-sm text-white/75">
-              {phase.season} · día {cycleDay} del ciclo
-            </p>
+            <p className="font-serif font-light text-3xl leading-tight">{phase.label}</p>
+            <p className="text-sm text-white/75">Día {cycleDay} del ciclo</p>
           </div>
         </div>
         <p className="text-sm text-white/85 mt-4 leading-relaxed">{guide.feeling}</p>
@@ -87,13 +79,13 @@ export default async function SharedPage({ params }: { params: Promise<{ token: 
         </p>
       </div>
 
-      <section className="glass rounded-3xl p-5 mt-5">
+      <section className="glass rounded-xl p-5 mt-5">
         <h2 className="text-sm font-semibold text-luna-text">Cómo acompañar a {firstName}</h2>
         <ul className="mt-3 space-y-2">
           {guide.tips.map((tip) => (
             <li key={tip} className="flex gap-2 text-sm text-luna-text-muted">
               <span aria-hidden="true" className="text-phase-ovulation">
-                ✦
+                –
               </span>
               {tip}
             </li>

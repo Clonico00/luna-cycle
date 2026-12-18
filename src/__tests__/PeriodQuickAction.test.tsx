@@ -30,7 +30,7 @@ describe('PeriodQuickAction', () => {
     useUserMock.mockReturnValue({ user: baseUser, startPeriod });
     render(<PeriodQuickAction />);
 
-    await userEvent.click(screen.getByRole('button', { name: /empezó hoy/i }));
+    await userEvent.click(screen.getByRole('button', { name: /ha empezado hoy/i }));
 
     expect(startPeriod).toHaveBeenCalledWith(todayISO());
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/registrado/i));
@@ -41,7 +41,7 @@ describe('PeriodQuickAction', () => {
     useUserMock.mockReturnValue({ user: baseUser, startPeriod });
     render(<PeriodQuickAction />);
 
-    await userEvent.click(screen.getByRole('button', { name: /empezó hoy/i }));
+    await userEvent.click(screen.getByRole('button', { name: /ha empezado hoy/i }));
 
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/no se pudo/i));
   });
