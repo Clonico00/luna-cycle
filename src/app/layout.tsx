@@ -23,7 +23,6 @@ export const metadata: Metadata = {
   description: 'Sigue tu ciclo menstrual con las fases de la luna. Sencilla, clara y sin ruido.',
   manifest: '/manifest.json',
   icons: {
-    icon: '/favicon.ico',
     apple: '/icons/apple-touch-icon.png',
   },
   appleWebApp: {

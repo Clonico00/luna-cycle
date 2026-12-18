@@ -1,7 +1,7 @@
 /**
  * @module types
  *
- * Core type definitions for the Luna Cycle application.
+ * Core type definitions for the Lunara application.
  *
  * This module centralizes every TypeScript type used across the app:
  * - **Cycle domain** – Phases, moon metaphors, predictions.

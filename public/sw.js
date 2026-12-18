@@ -1,4 +1,4 @@
-/* Luna Cycle service worker — offline app shell.
+/* Lunara service worker — offline app shell.
  *
  * - Static assets (/_next/static, /icons): cache-first (hashed, immutable).
  * - Page navigations: network-first, falling back to the last cached copy
@@ -97,10 +97,10 @@ self.addEventListener('push', (event) => {
   try {
     data = event.data ? event.data.json() : {};
   } catch {
-    data = { title: 'Luna Cycle', body: event.data ? event.data.text() : '' };
+    data = { title: 'Lunara', body: event.data ? event.data.text() : '' };
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || 'Luna Cycle', {
+    self.registration.showNotification(data.title || 'Lunara', {
       body: data.body || '',
       icon: '/icons/icon-192x192.png',
       badge: '/icons/icon-192x192.png',

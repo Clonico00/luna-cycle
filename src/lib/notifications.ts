@@ -47,21 +47,21 @@ export function buildNotification(
 
   if (daysToPeriod === 2) {
     return {
-      title: '🌑 Tu periodo se acerca',
+      title: 'Tu periodo se acerca',
       body: 'Se espera en 2 días. Ve preparándote y cuídate.',
       url: '/',
     };
   }
   if (daysToPeriod === 0) {
     return {
-      title: '🌑 Hoy se espera tu periodo',
+      title: 'Hoy se espera tu periodo',
       body: 'Si ha empezado, regístralo con un toque.',
       url: '/',
     };
   }
   if (cycleDay === fertileStartDay) {
     return {
-      title: '🌕 Empieza tu ventana fértil',
+      title: 'Empieza tu ventana fértil',
       body: 'Los próximos días son tus días más fértiles.',
       url: '/calendar',
     };

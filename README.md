@@ -1,26 +1,27 @@
-# 🌙 Lunara
+# Lunara
 
-**Tu ciclo, en sintonía con la luna** — App minimalista de seguimiento menstrual que cuenta el ciclo como las fases de la luna.
+**Tu ciclo, en sintonía con la luna** — App minimalista de seguimiento menstrual, con estética clara y tranquila, que muestra el ciclo con las fases de la luna.
 
-**[🔗 Abrir la app](https://milunara.vercel.app)** · Funciona como app instalable (PWA) en iPhone y Android.
+**[Abrir la app](https://milunara.vercel.app)** · Funciona como app instalable (PWA) en iPhone y Android.
 
-## ✨ Qué hace
+## Qué hace
 
 La idea es hacer poco y hacerlo bien: saber en qué punto del ciclo estás y cuándo llega el próximo periodo, sin ruido.
 
-- **Inicio** — Una luna animada que cambia con tu fase, cuántos días faltan para el próximo periodo y un botón para registrar "Mi periodo empezó hoy" (o elegir otro día).
-- **Registro diario** — Flujo, ánimo, energía, síntomas y notas, opcional y en segundos.
-- **Calendario** — Fases coloreadas, predicciones y un punto en los días con registro. Toca un día para corregirlo.
+- **Hoy** — La semana, el día del ciclo en grande, la fase, cuántos días faltan para el próximo periodo, una barra del ciclo y un botón "Ha empezado hoy" (o elegir otro día).
+- **Fases** — Una luna grande que puedes recorrer día a día con un deslizador, con una frase sobre cada fase.
+- **Anotar** — Cómo te sientes y si te duele algo, en segundos. Lo que ya tuvieras guardado ese día se conserva.
+- **Calendario** — Periodo, días fértiles y un punto en los días con registro. Toca un día para corregirlo.
 - **Avisos** — Notificaciones push antes del periodo y al empezar la ventana fértil.
 - **Compartir con tu pareja** — Enlace de solo lectura con tu nombre de pila, la fase y consejos para acompañarte. Nunca síntomas, notas ni registros; se desactiva o se regenera al instante.
 - **Bloqueo de la app** — PIN de 4 dígitos y, opcionalmente, Face ID o huella (WebAuthn). El PIN solo se guarda como hash en el dispositivo.
-- **Modo claro, oscuro o automático.**
+- **Tema claro por defecto**, con modo carbón y automático opcionales.
 - **Funciona sin conexión** — Service worker con caché y registro del periodo en un toque.
 - **Visita guiada** — Tutorial corto con foco sobre cada elemento, siempre omitible.
 - **Tus datos son tuyos** — Descarga todo en JSON o borra la cuenta desde Ajustes. Hay una [página de privacidad](src/app/privacy/page.tsx) en lenguaje claro.
 - **Acceso sin contraseña** — Enlace de acceso por email con Supabase.
 
-## 🛠 Stack
+## Stack
 
 | Tecnología | Uso |
 |---|---|
@@ -34,7 +35,7 @@ La idea es hacer poco y hacerlo bien: saber en qué punto del ciclo estás y cu�
 | ESLint + Prettier + GitHub Actions | Calidad y CI |
 | Vercel | Despliegue |
 
-## 🚀 Puesta en marcha
+## Puesta en marcha
 
 ### 1. Instalar dependencias
 
@@ -70,7 +71,7 @@ Nunca subas las claves secretas al repositorio.
 npm run dev
 ```
 
-## 📜 Scripts
+## Scripts
 
 | Script | Descripción |
 |---|---|
@@ -82,7 +83,7 @@ npm run dev
 | `npm run format` | Prettier |
 | `npm run type-check` | TypeScript check |
 
-## 🏗 Cómo está montada
+## Cómo está montada
 
 ```
 Móvil (PWA)  ──►  Vercel (Next.js: páginas + /api)  ──►  Supabase (Auth + Postgres con RLS)
@@ -103,7 +104,7 @@ src/context/     sesión y perfil
 supabase/        SQL: tablas, reglas de acceso, funciones
 ```
 
-## 🔐 Privacidad y seguridad
+## Privacidad y seguridad
 
 - Todas las tablas usan **Row Level Security**: cada persona solo ve y modifica sus filas. Sin sesión, las tablas devuelven vacío.
 - El enlace para compartir usa un token aleatorio de 192 bits y pasa por una función SQL (`get_shared_cycle`) que devuelve únicamente nombre de pila y parámetros del ciclo.
@@ -113,25 +114,27 @@ supabase/        SQL: tablas, reglas de acceso, funciones
 - Sin anuncios, sin rastreadores y sin venta de datos.
 - El bloqueo con PIN es una barrera de privacidad local, no un cifrado de los datos.
 
-## 📱 Compatibilidad
+## Compatibilidad
 
 Revisada en 16 tamaños de pantalla, de 280 px (móvil plegado) a tablet, en vertical y horizontal: sin desbordes ni elementos solapados, también con la barra inferior del iPhone, la pantalla de bloqueo y la visita guiada.
 
-## 🌙 Las fases
+## Las fases
 
-| Fase | Color | Metáfora |
-|---|---|---|
-| Menstrual | `#8B1A4A` | 🌑 Luna Nueva |
-| Folicular | `#4A90D9` | 🌒 Luna Creciente |
-| Ovulación | `#F5C842` | 🌕 Luna Llena |
-| Lútea | `#7B4B94` | 🌘 Luna Menguante |
+| Fase | Luna |
+|---|---|
+| Menstrual | Luna nueva |
+| Folicular | Creciente |
+| Ovulación | Luna llena |
+| Lútea | Menguante |
+
+Paleta: carbón `#282623`, harina `#FCFBF9`, salvia `#81876B` y arcilla `#9A564C`. Tipografía: Newsreader e Inter.
 
 > Lunara es una herramienta de seguimiento y bienestar. Sus predicciones son orientativas: no es un producto sanitario ni un método anticonceptivo.
 
-## 👤 Autor
+## Autor
 
 Desarrollado por **Javier Martínez García** · [LinkedIn](https://www.linkedin.com/in/javier-martinez-garcia-dev)
 
-## 📄 Licencia
+## Licencia
 
 MIT

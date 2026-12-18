@@ -1,11 +1,11 @@
 {
   "name": "Lunara",
   "short_name": "Lunara",
-  "description": "Sigue tu ciclo menstrual con la metáfora de las fases lunares",
+  "description": "Sigue tu ciclo menstrual con las fases de la luna. Sencilla y sin ruido.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0F0A1A",
-  "theme_color": "#0F0A1A",
+  "background_color": "#FCFBF9",
+  "theme_color": "#FCFBF9",
   "orientation": "portrait",
   "icons": [
     {

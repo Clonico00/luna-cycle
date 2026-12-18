@@ -12,7 +12,7 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error('Luna Cycle error:', error);
+    console.error('Lunara error:', error);
   }, [error]);
 
   return (
