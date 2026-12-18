@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useUser } from '@/context/UserContext';
 import { APP_TAGLINE } from '@/lib/brand';
@@ -103,8 +104,12 @@ export default function LoginPage() {
                 )}
               </motion.button>
 
-              <p className="text-[10px] text-luna-text-dim text-center">
-                Te enviaremos un enlace para entrar sin contraseña
+              <p className="text-xs text-luna-text-dim text-center leading-relaxed">
+                Te enviaremos un enlace para entrar sin contraseña. Al continuar aceptas la{' '}
+                <Link href="/privacy" className="underline">
+                  privacidad y condiciones
+                </Link>
+                , incluido el tratamiento de tus datos de salud.
               </p>
             </motion.form>
           ) : (
