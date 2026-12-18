@@ -1,8 +1,8 @@
-[**Luna Cycle — Documentación API**](../../../README.md)
+[**Lunara — Documentación API**](../../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../../README.md) / lib/supabase/client
+[Lunara — Documentación API](../../../README.md) / lib/supabase/client
 
 # lib/supabase/client
 

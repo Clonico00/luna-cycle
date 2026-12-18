@@ -1,8 +1,8 @@
-[**Luna Cycle — Documentación API**](../../README.md)
+[**Lunara — Documentación API**](../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../README.md) / hooks/useDayLog
+[Lunara — Documentación API](../../README.md) / hooks/useDayLog
 
 # hooks/useDayLog
 

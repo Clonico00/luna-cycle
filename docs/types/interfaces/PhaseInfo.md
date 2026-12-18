@@ -1,12 +1,12 @@
-[**Luna Cycle — Documentación API**](../../README.md)
+[**Lunara — Documentación API**](../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../README.md) / [types](../README.md) / PhaseInfo
+[Lunara — Documentación API](../../README.md) / [types](../README.md) / PhaseInfo
 
 # Interface: PhaseInfo
 
-Defined in: types/index.ts:134
+Defined in: [types/index.ts:134](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L134)
 
 Static metadata for a single cycle phase.
 Defined once in the PHASES constant and consumed by every UI component.
@@ -19,7 +19,7 @@ Includes the **design-system colours**, copy in Spanish and wellness tips.
 
 > **color**: `string`
 
-Defined in: types/index.ts:141
+Defined in: [types/index.ts:144](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L144)
 
 ***
 
@@ -27,7 +27,7 @@ Defined in: types/index.ts:141
 
 > **dayRange**: \[`number`, `number`\]
 
-Defined in: types/index.ts:140
+Defined in: [types/index.ts:143](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L143)
 
 ***
 
@@ -35,15 +35,7 @@ Defined in: types/index.ts:140
 
 > **description**: `string`
 
-Defined in: types/index.ts:144
-
-***
-
-### emoji
-
-> **emoji**: `string`
-
-Defined in: types/index.ts:139
+Defined in: [types/index.ts:147](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L147)
 
 ***
 
@@ -51,7 +43,7 @@ Defined in: types/index.ts:139
 
 > **energy**: `string`
 
-Defined in: types/index.ts:145
+Defined in: [types/index.ts:148](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L148)
 
 ***
 
@@ -59,7 +51,7 @@ Defined in: types/index.ts:145
 
 > **gradientFrom**: `string`
 
-Defined in: types/index.ts:142
+Defined in: [types/index.ts:145](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L145)
 
 ***
 
@@ -67,7 +59,17 @@ Defined in: types/index.ts:142
 
 > **gradientTo**: `string`
 
-Defined in: types/index.ts:143
+Defined in: [types/index.ts:146](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L146)
+
+***
+
+### label
+
+> **label**: `string`
+
+Defined in: [types/index.ts:139](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L139)
+
+Plain name shown in the UI: Menstrual, Folicular, Ovulación, Lútea.
 
 ***
 
@@ -75,7 +77,7 @@ Defined in: types/index.ts:143
 
 > **moon**: [`MoonPhase`](../type-aliases/MoonPhase.md)
 
-Defined in: types/index.ts:136
+Defined in: [types/index.ts:136](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L136)
 
 ***
 
@@ -83,7 +85,7 @@ Defined in: types/index.ts:136
 
 > **name**: `string`
 
-Defined in: types/index.ts:137
+Defined in: [types/index.ts:137](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L137)
 
 ***
 
@@ -91,7 +93,7 @@ Defined in: types/index.ts:137
 
 > **phase**: [`CyclePhase`](../type-aliases/CyclePhase.md)
 
-Defined in: types/index.ts:135
+Defined in: [types/index.ts:135](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L135)
 
 ***
 
@@ -99,7 +101,17 @@ Defined in: types/index.ts:135
 
 > **season**: `string`
 
-Defined in: types/index.ts:138
+Defined in: [types/index.ts:142](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L142)
+
+***
+
+### summary
+
+> **summary**: `string`
+
+Defined in: [types/index.ts:141](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L141)
+
+One calm sentence about the phase.
 
 ***
 
@@ -107,4 +119,4 @@ Defined in: types/index.ts:138
 
 > **tips**: `string`[]
 
-Defined in: types/index.ts:146
+Defined in: [types/index.ts:149](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L149)

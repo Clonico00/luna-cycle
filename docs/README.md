@@ -1,21 +1,48 @@
-**Luna Cycle — Documentación API**
+**Lunara — Documentación API**
 
 ***
 
-# Luna Cycle — Documentación API
+# Lunara — Documentación API
 
 ## Modules
 
+- [components/AppHeader](components/AppHeader/README.md)
+- [components/AppLock](components/AppLock/README.md)
+- [components/AppLockSettings](components/AppLockSettings/README.md)
 - [components/BottomNav](components/BottomNav/README.md)
+- [components/CycleBar](components/CycleBar/README.md)
 - [components/CycleCalendar](components/CycleCalendar/README.md)
-- [components/MoonOrb](components/MoonOrb/README.md)
-- [components/PhaseCard](components/PhaseCard/README.md)
-- [components/PhaseRing](components/PhaseRing/README.md)
+- [components/DataControls](components/DataControls/README.md)
+- [components/GuidedTour](components/GuidedTour/README.md)
+- [components/InstallHint](components/InstallHint/README.md)
+- [components/Moon](components/Moon/README.md)
+- [components/PeriodQuickAction](components/PeriodQuickAction/README.md)
+- [components/PinPad](components/PinPad/README.md)
+- [components/PushToggle](components/PushToggle/README.md)
+- [components/ServiceWorkerRegister](components/ServiceWorkerRegister/README.md)
+- [components/ShareSettings](components/ShareSettings/README.md)
 - [components/SymptomLogger](components/SymptomLogger/README.md)
+- [components/ThemeSettings](components/ThemeSettings/README.md)
+- [components/ThemeSync](components/ThemeSync/README.md)
+- [components/WeekStrip](components/WeekStrip/README.md)
+- [components/Welcome](components/Welcome/README.md)
 - [context/UserContext](context/UserContext/README.md)
 - [hooks/useDayLog](hooks/useDayLog/README.md)
+- [lib/app-lock](lib/app-lock/README.md)
+- [lib/batch](lib/batch/README.md)
+- [lib/brand](lib/brand/README.md)
 - [lib/constants](lib/constants/README.md)
 - [lib/cycle-engine](lib/cycle-engine/README.md)
+- [lib/cycle-history](lib/cycle-history/README.md)
+- [lib/export-data](lib/export-data/README.md)
+- [lib/mappers](lib/mappers/README.md)
+- [lib/moon](lib/moon/README.md)
+- [lib/notifications](lib/notifications/README.md)
+- [lib/push-client](lib/push-client/README.md)
+- [lib/push-endpoint](lib/push-endpoint/README.md)
+- [lib/share](lib/share/README.md)
 - [lib/supabase/client](lib/supabase/client/README.md)
 - [lib/supabase/server](lib/supabase/server/README.md)
+- [lib/theme](lib/theme/README.md)
+- [lib/validation](lib/validation/README.md)
 - [types](types/README.md)

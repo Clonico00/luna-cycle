@@ -1,14 +1,14 @@
-[**Luna Cycle — Documentación API**](../../../README.md)
+[**Lunara — Documentación API**](../../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../../README.md) / [lib/cycle-engine](../README.md) / isDateFertile
+[Lunara — Documentación API](../../../README.md) / [lib/cycle-engine](../README.md) / isDateFertile
 
 # Function: isDateFertile()
 
 > **isDateFertile**(`date`, `lastPeriodStart`, `cycleLength?`): `boolean`
 
-Defined in: lib/cycle-engine.ts:190
+Defined in: [lib/cycle-engine.ts:193](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/lib/cycle-engine.ts#L193)
 
 Check whether a given date falls within the fertile window.
 

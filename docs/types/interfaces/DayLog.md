@@ -1,12 +1,12 @@
-[**Luna Cycle — Documentación API**](../../README.md)
+[**Lunara — Documentación API**](../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../README.md) / [types](../README.md) / DayLog
+[Lunara — Documentación API](../../README.md) / [types](../README.md) / DayLog
 
 # Interface: DayLog
 
-Defined in: types/index.ts:84
+Defined in: [types/index.ts:84](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L84)
 
 A single day log entry stored in Supabase `day_logs` table.
 
@@ -19,7 +19,7 @@ upserting on conflict ensures idempotent saves.
 
 > **createdAt**: `string`
 
-Defined in: types/index.ts:93
+Defined in: [types/index.ts:93](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L93)
 
 ***
 
@@ -27,7 +27,7 @@ Defined in: types/index.ts:93
 
 > **date**: `string`
 
-Defined in: types/index.ts:87
+Defined in: [types/index.ts:87](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L87)
 
 ***
 
@@ -35,7 +35,7 @@ Defined in: types/index.ts:87
 
 > **energy**: [`EnergyLevel`](../type-aliases/EnergyLevel.md)
 
-Defined in: types/index.ts:91
+Defined in: [types/index.ts:91](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L91)
 
 ***
 
@@ -43,7 +43,7 @@ Defined in: types/index.ts:91
 
 > **flow**: [`FlowIntensity`](../type-aliases/FlowIntensity.md)
 
-Defined in: types/index.ts:88
+Defined in: [types/index.ts:88](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L88)
 
 ***
 
@@ -51,7 +51,7 @@ Defined in: types/index.ts:88
 
 > **id**: `string`
 
-Defined in: types/index.ts:85
+Defined in: [types/index.ts:85](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L85)
 
 ***
 
@@ -59,7 +59,7 @@ Defined in: types/index.ts:85
 
 > **moods**: [`Mood`](../type-aliases/Mood.md)[]
 
-Defined in: types/index.ts:89
+Defined in: [types/index.ts:89](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L89)
 
 ***
 
@@ -67,7 +67,7 @@ Defined in: types/index.ts:89
 
 > **notes**: `string`
 
-Defined in: types/index.ts:92
+Defined in: [types/index.ts:92](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L92)
 
 ***
 
@@ -75,7 +75,7 @@ Defined in: types/index.ts:92
 
 > **symptoms**: [`Symptom`](../type-aliases/Symptom.md)[]
 
-Defined in: types/index.ts:90
+Defined in: [types/index.ts:90](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L90)
 
 ***
 
@@ -83,7 +83,7 @@ Defined in: types/index.ts:90
 
 > **updatedAt**: `string`
 
-Defined in: types/index.ts:94
+Defined in: [types/index.ts:94](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L94)
 
 ***
 
@@ -91,4 +91,4 @@ Defined in: types/index.ts:94
 
 > **userId**: `string`
 
-Defined in: types/index.ts:86
+Defined in: [types/index.ts:86](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L86)

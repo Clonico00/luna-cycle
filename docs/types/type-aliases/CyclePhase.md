@@ -1,14 +1,14 @@
-[**Luna Cycle — Documentación API**](../../README.md)
+[**Lunara — Documentación API**](../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../README.md) / [types](../README.md) / CyclePhase
+[Lunara — Documentación API](../../README.md) / [types](../README.md) / CyclePhase
 
 # Type Alias: CyclePhase
 
 > **CyclePhase** = `"menstrual"` \| `"follicular"` \| `"ovulation"` \| `"luteal"`
 
-Defined in: types/index.ts:26
+Defined in: [types/index.ts:26](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L26)
 
 The four phases of the menstrual cycle.
 

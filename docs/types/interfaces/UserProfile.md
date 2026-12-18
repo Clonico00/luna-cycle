@@ -1,12 +1,12 @@
-[**Luna Cycle — Documentación API**](../../README.md)
+[**Lunara — Documentación API**](../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../README.md) / [types](../README.md) / UserProfile
+[Lunara — Documentación API](../../README.md) / [types](../README.md) / UserProfile
 
 # Interface: UserProfile
 
-Defined in: types/index.ts:116
+Defined in: [types/index.ts:116](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L116)
 
 User profile with cycle configuration.
 Mapped from Supabase `profiles` table (snake_case → camelCase).
@@ -17,7 +17,7 @@ Mapped from Supabase `profiles` table (snake_case → camelCase).
 
 > **averageCycleLength**: `number`
 
-Defined in: types/index.ts:120
+Defined in: [types/index.ts:120](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L120)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: types/index.ts:120
 
 > **averagePeriodLength**: `number`
 
-Defined in: types/index.ts:121
+Defined in: [types/index.ts:121](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L121)
 
 ***
 
@@ -33,7 +33,7 @@ Defined in: types/index.ts:121
 
 > **createdAt**: `string`
 
-Defined in: types/index.ts:124
+Defined in: [types/index.ts:124](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L124)
 
 ***
 
@@ -41,7 +41,7 @@ Defined in: types/index.ts:124
 
 > **email**: `string`
 
-Defined in: types/index.ts:118
+Defined in: [types/index.ts:118](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L118)
 
 ***
 
@@ -49,7 +49,7 @@ Defined in: types/index.ts:118
 
 > **id**: `string`
 
-Defined in: types/index.ts:117
+Defined in: [types/index.ts:117](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L117)
 
 ***
 
@@ -57,7 +57,7 @@ Defined in: types/index.ts:117
 
 > **lastPeriodStart**: `string` \| `null`
 
-Defined in: types/index.ts:122
+Defined in: [types/index.ts:122](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L122)
 
 ***
 
@@ -65,7 +65,7 @@ Defined in: types/index.ts:122
 
 > **name**: `string`
 
-Defined in: types/index.ts:119
+Defined in: [types/index.ts:119](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L119)
 
 ***
 
@@ -73,7 +73,7 @@ Defined in: types/index.ts:119
 
 > **onboardingCompleted**: `boolean`
 
-Defined in: types/index.ts:123
+Defined in: [types/index.ts:123](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L123)
 
 ***
 
@@ -81,4 +81,4 @@ Defined in: types/index.ts:123
 
 > **updatedAt**: `string`
 
-Defined in: types/index.ts:125
+Defined in: [types/index.ts:125](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L125)

@@ -1,26 +1,26 @@
-[**Luna Cycle — Documentación API**](../../../README.md)
+[**Lunara — Documentación API**](../../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../../README.md) / [hooks/useDayLog](../README.md) / useDayLog
+[Lunara — Documentación API](../../../README.md) / [hooks/useDayLog](../README.md) / useDayLog
 
 # Function: useDayLog()
 
 > **useDayLog**(`userId`): `object`
 
-Defined in: hooks/useDayLog.ts:23
+Defined in: [hooks/useDayLog.ts:23](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/hooks/useDayLog.ts#L23)
 
 ## Parameters
 
 ### userId
 
-`string` | `undefined`
+`string` \| `undefined`
 
 ## Returns
 
 `object`
 
-### fetchLog()
+### fetchLog
 
 > **fetchLog**: (`date`) => `Promise`\<`void`\>
 
@@ -34,7 +34,7 @@ Defined in: hooks/useDayLog.ts:23
 
 `Promise`\<`void`\>
 
-### fetchLogsForRange()
+### fetchLogsForRange
 
 > **fetchLogsForRange**: (`startDate`, `endDate`) => `Promise`\<[`DayLog`](../../../types/interfaces/DayLog.md)[]\>
 
@@ -60,7 +60,7 @@ Defined in: hooks/useDayLog.ts:23
 
 > **log**: [`DayLog`](../../../types/interfaces/DayLog.md) \| `null`
 
-### saveLog()
+### saveLog
 
 > **saveLog**: (`data`) => `Promise`\<`void`\>
 

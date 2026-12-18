@@ -79,6 +79,7 @@ npm run dev
 | `npm run build` | Build de producción |
 | `npm test` | Tests con Vitest (watch) |
 | `npm run test:run` | Tests una sola vez |
+| `npm run test:e2e` | Flujo completo en Chrome, con un Supabase simulado |
 | `npm run lint` | ESLint |
 | `npm run format` | Prettier |
 | `npm run type-check` | TypeScript check |

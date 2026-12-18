@@ -1,12 +1,12 @@
-[**Luna Cycle — Documentación API**](../../README.md)
+[**Lunara — Documentación API**](../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../README.md) / [types](../README.md) / CycleRecord
+[Lunara — Documentación API](../../README.md) / [types](../README.md) / CycleRecord
 
 # Interface: CycleRecord
 
-Defined in: types/index.ts:102
+Defined in: [types/index.ts:102](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L102)
 
 Represents one full menstrual cycle (start → next start).
 Stored in Supabase `cycle_records` table.
@@ -18,7 +18,7 @@ Stored in Supabase `cycle_records` table.
 
 > **createdAt**: `string`
 
-Defined in: types/index.ts:109
+Defined in: [types/index.ts:109](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L109)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: types/index.ts:109
 
 > **cycleLength**: `number` \| `null`
 
-Defined in: types/index.ts:107
+Defined in: [types/index.ts:107](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L107)
 
 ***
 
@@ -34,7 +34,7 @@ Defined in: types/index.ts:107
 
 > **endDate**: `string` \| `null`
 
-Defined in: types/index.ts:106
+Defined in: [types/index.ts:106](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L106)
 
 ***
 
@@ -42,7 +42,7 @@ Defined in: types/index.ts:106
 
 > **id**: `string`
 
-Defined in: types/index.ts:103
+Defined in: [types/index.ts:103](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L103)
 
 ***
 
@@ -50,7 +50,7 @@ Defined in: types/index.ts:103
 
 > **periodLength**: `number`
 
-Defined in: types/index.ts:108
+Defined in: [types/index.ts:108](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L108)
 
 ***
 
@@ -58,7 +58,7 @@ Defined in: types/index.ts:108
 
 > **startDate**: `string`
 
-Defined in: types/index.ts:105
+Defined in: [types/index.ts:105](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L105)
 
 ***
 
@@ -66,4 +66,4 @@ Defined in: types/index.ts:105
 
 > **userId**: `string`
 
-Defined in: types/index.ts:104
+Defined in: [types/index.ts:104](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L104)

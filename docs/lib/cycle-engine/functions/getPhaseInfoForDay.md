@@ -1,14 +1,14 @@
-[**Luna Cycle — Documentación API**](../../../README.md)
+[**Lunara — Documentación API**](../../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../../README.md) / [lib/cycle-engine](../README.md) / getPhaseInfoForDay
+[Lunara — Documentación API](../../../README.md) / [lib/cycle-engine](../README.md) / getPhaseInfoForDay
 
 # Function: getPhaseInfoForDay()
 
 > **getPhaseInfoForDay**(`day`, `cycleLength?`): [`PhaseInfo`](../../../types/interfaces/PhaseInfo.md)
 
-Defined in: lib/cycle-engine.ts:67
+Defined in: [lib/cycle-engine.ts:70](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/lib/cycle-engine.ts#L70)
 
 Convenience wrapper that returns the full [PhaseInfo](../../../types/interfaces/PhaseInfo.md) for a day.
 

@@ -1,8 +1,8 @@
-[**Luna Cycle — Documentación API**](../../README.md)
+[**Lunara — Documentación API**](../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../README.md) / components/CycleCalendar
+[Lunara — Documentación API](../../README.md) / components/CycleCalendar
 
 # components/CycleCalendar
 

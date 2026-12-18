@@ -1,14 +1,14 @@
-[**Luna Cycle — Documentación API**](../../../README.md)
+[**Lunara — Documentación API**](../../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../../README.md) / [lib/cycle-engine](../README.md) / calculatePrediction
+[Lunara — Documentación API](../../../README.md) / [lib/cycle-engine](../README.md) / calculatePrediction
 
 # Function: calculatePrediction()
 
 > **calculatePrediction**(`lastPeriodStart`, `cycleLength?`, `periodLength?`): [`CyclePrediction`](../../../types/interfaces/CyclePrediction.md)
 
-Defined in: lib/cycle-engine.ts:102
+Defined in: [lib/cycle-engine.ts:105](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/lib/cycle-engine.ts#L105)
 
 Generate a full [CyclePrediction](../../../types/interfaces/CyclePrediction.md) based on the user’s parameters.
 

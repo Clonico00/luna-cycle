@@ -1,12 +1,12 @@
-[**Luna Cycle — Documentación API**](../../README.md)
+[**Lunara — Documentación API**](../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../README.md) / [types](../README.md) / OnboardingData
+[Lunara — Documentación API](../../README.md) / [types](../README.md) / OnboardingData
 
 # Interface: OnboardingData
 
-Defined in: types/index.ts:188
+Defined in: [types/index.ts:191](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L191)
 
 Data collected during the onboarding wizard.
 Passed to completeOnboarding to persist.
@@ -17,7 +17,7 @@ Passed to completeOnboarding to persist.
 
 > **averageCycleLength**: `number`
 
-Defined in: types/index.ts:190
+Defined in: [types/index.ts:193](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L193)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: types/index.ts:190
 
 > **averagePeriodLength**: `number`
 
-Defined in: types/index.ts:191
+Defined in: [types/index.ts:194](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L194)
 
 ***
 
@@ -33,7 +33,7 @@ Defined in: types/index.ts:191
 
 > **lastPeriodStart**: `string`
 
-Defined in: types/index.ts:192
+Defined in: [types/index.ts:195](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L195)
 
 ***
 
@@ -41,4 +41,4 @@ Defined in: types/index.ts:192
 
 > **name**: `string`
 
-Defined in: types/index.ts:189
+Defined in: [types/index.ts:192](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L192)

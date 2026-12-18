@@ -1,20 +1,20 @@
-[**Luna Cycle — Documentación API**](../../../README.md)
+[**Lunara — Documentación API**](../../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../../README.md) / [context/UserContext](../README.md) / UserContextType
+[Lunara — Documentación API](../../../README.md) / [context/UserContext](../README.md) / UserContextType
 
 # Interface: UserContextType
 
-Defined in: context/UserContext.tsx:25
+Defined in: [context/UserContext.tsx:26](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/context/UserContext.tsx#L26)
 
 ## Properties
 
-### completeOnboarding()
+### completeOnboarding
 
 > **completeOnboarding**: (`data`) => `Promise`\<`void`\>
 
-Defined in: context/UserContext.tsx:32
+Defined in: [context/UserContext.tsx:33](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/context/UserContext.tsx#L33)
 
 #### Parameters
 
@@ -32,7 +32,7 @@ Defined in: context/UserContext.tsx:32
 
 > **error**: `string` \| `null`
 
-Defined in: context/UserContext.tsx:28
+Defined in: [context/UserContext.tsx:29](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/context/UserContext.tsx#L29)
 
 ***
 
@@ -40,15 +40,15 @@ Defined in: context/UserContext.tsx:28
 
 > **loading**: `boolean`
 
-Defined in: context/UserContext.tsx:27
+Defined in: [context/UserContext.tsx:28](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/context/UserContext.tsx#L28)
 
 ***
 
-### signInWithEmail()
+### signInWithEmail
 
 > **signInWithEmail**: (`email`) => `Promise`\<\{ `error`: `string` \| `null`; \}\>
 
-Defined in: context/UserContext.tsx:29
+Defined in: [context/UserContext.tsx:30](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/context/UserContext.tsx#L30)
 
 #### Parameters
 
@@ -62,11 +62,11 @@ Defined in: context/UserContext.tsx:29
 
 ***
 
-### signOut()
+### signOut
 
 > **signOut**: () => `Promise`\<`void`\>
 
-Defined in: context/UserContext.tsx:30
+Defined in: [context/UserContext.tsx:31](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/context/UserContext.tsx#L31)
 
 #### Returns
 
@@ -74,11 +74,31 @@ Defined in: context/UserContext.tsx:30
 
 ***
 
-### updateProfile()
+### startPeriod
+
+> **startPeriod**: (`date`) => `Promise`\<`boolean`\>
+
+Defined in: [context/UserContext.tsx:35](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/context/UserContext.tsx#L35)
+
+Register a period start (ISO date) and refresh the predictions.
+
+#### Parameters
+
+##### date
+
+`string`
+
+#### Returns
+
+`Promise`\<`boolean`\>
+
+***
+
+### updateProfile
 
 > **updateProfile**: (`data`) => `Promise`\<`void`\>
 
-Defined in: context/UserContext.tsx:31
+Defined in: [context/UserContext.tsx:32](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/context/UserContext.tsx#L32)
 
 #### Parameters
 
@@ -96,4 +116,4 @@ Defined in: context/UserContext.tsx:31
 
 > **user**: [`UserProfile`](../../../types/interfaces/UserProfile.md) \| `null`
 
-Defined in: context/UserContext.tsx:26
+Defined in: [context/UserContext.tsx:27](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/context/UserContext.tsx#L27)

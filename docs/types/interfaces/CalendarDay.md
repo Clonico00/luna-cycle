@@ -1,12 +1,12 @@
-[**Luna Cycle — Documentación API**](../../README.md)
+[**Lunara — Documentación API**](../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../README.md) / [types](../README.md) / CalendarDay
+[Lunara — Documentación API](../../README.md) / [types](../README.md) / CalendarDay
 
 # Interface: CalendarDay
 
-Defined in: types/index.ts:173
+Defined in: [types/index.ts:176](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L176)
 
 Pre-computed data for a single calendar day cell.
 Created inside CycleCalendar during month rendering.
@@ -17,7 +17,7 @@ Created inside CycleCalendar during month rendering.
 
 > **date**: `string`
 
-Defined in: types/index.ts:174
+Defined in: [types/index.ts:177](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L177)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: types/index.ts:174
 
 > **isFertile**: `boolean`
 
-Defined in: types/index.ts:178
+Defined in: [types/index.ts:181](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L181)
 
 ***
 
@@ -33,7 +33,7 @@ Defined in: types/index.ts:178
 
 > **isOvulation**: `boolean`
 
-Defined in: types/index.ts:179
+Defined in: [types/index.ts:182](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L182)
 
 ***
 
@@ -41,7 +41,7 @@ Defined in: types/index.ts:179
 
 > **isPeriod**: `boolean`
 
-Defined in: types/index.ts:177
+Defined in: [types/index.ts:180](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L180)
 
 ***
 
@@ -49,7 +49,7 @@ Defined in: types/index.ts:177
 
 > **isPredicted**: `boolean`
 
-Defined in: types/index.ts:180
+Defined in: [types/index.ts:183](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L183)
 
 ***
 
@@ -57,7 +57,7 @@ Defined in: types/index.ts:180
 
 > **isToday**: `boolean`
 
-Defined in: types/index.ts:176
+Defined in: [types/index.ts:179](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L179)
 
 ***
 
@@ -65,7 +65,7 @@ Defined in: types/index.ts:176
 
 > **log**: [`DayLog`](DayLog.md) \| `null`
 
-Defined in: types/index.ts:181
+Defined in: [types/index.ts:184](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L184)
 
 ***
 
@@ -73,4 +73,4 @@ Defined in: types/index.ts:181
 
 > **phase**: [`CyclePhase`](../type-aliases/CyclePhase.md) \| `null`
 
-Defined in: types/index.ts:175
+Defined in: [types/index.ts:178](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L178)

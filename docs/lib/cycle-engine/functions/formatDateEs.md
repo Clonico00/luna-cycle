@@ -1,14 +1,14 @@
-[**Luna Cycle — Documentación API**](../../../README.md)
+[**Lunara — Documentación API**](../../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../../README.md) / [lib/cycle-engine](../README.md) / formatDateEs
+[Lunara — Documentación API](../../../README.md) / [lib/cycle-engine](../README.md) / formatDateEs
 
 # Function: formatDateEs()
 
 > **formatDateEs**(`dateStr`, `formatStr?`): `string`
 
-Defined in: lib/cycle-engine.ts:218
+Defined in: [lib/cycle-engine.ts:221](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/lib/cycle-engine.ts#L221)
 
 Format an ISO date string into a **Spanish** human-readable string.
 

@@ -1,12 +1,12 @@
-[**Luna Cycle — Documentación API**](../../README.md)
+[**Lunara — Documentación API**](../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../README.md) / [types](../README.md) / CyclePrediction
+[Lunara — Documentación API](../../README.md) / [types](../README.md) / CyclePrediction
 
 # Interface: CyclePrediction
 
-Defined in: types/index.ts:157
+Defined in: [types/index.ts:160](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L160)
 
 Computed prediction for upcoming cycle events.
 
@@ -21,7 +21,7 @@ All date strings use ISO `YYYY-MM-DD` format.
 
 > **currentDay**: `number`
 
-Defined in: types/index.ts:164
+Defined in: [types/index.ts:167](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L167)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: types/index.ts:164
 
 > **currentPhase**: [`CyclePhase`](../type-aliases/CyclePhase.md)
 
-Defined in: types/index.ts:163
+Defined in: [types/index.ts:166](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L166)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: types/index.ts:163
 
 > **cycleProgress**: `number`
 
-Defined in: types/index.ts:166
+Defined in: [types/index.ts:169](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L169)
 
 ***
 
@@ -45,7 +45,7 @@ Defined in: types/index.ts:166
 
 > **daysUntilNextPeriod**: `number`
 
-Defined in: types/index.ts:165
+Defined in: [types/index.ts:168](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L168)
 
 ***
 
@@ -53,7 +53,7 @@ Defined in: types/index.ts:165
 
 > **fertileWindowEnd**: `string`
 
-Defined in: types/index.ts:161
+Defined in: [types/index.ts:164](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L164)
 
 ***
 
@@ -61,7 +61,7 @@ Defined in: types/index.ts:161
 
 > **fertileWindowStart**: `string`
 
-Defined in: types/index.ts:160
+Defined in: [types/index.ts:163](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L163)
 
 ***
 
@@ -69,7 +69,7 @@ Defined in: types/index.ts:160
 
 > **nextPeriodEnd**: `string`
 
-Defined in: types/index.ts:159
+Defined in: [types/index.ts:162](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L162)
 
 ***
 
@@ -77,7 +77,7 @@ Defined in: types/index.ts:159
 
 > **nextPeriodStart**: `string`
 
-Defined in: types/index.ts:158
+Defined in: [types/index.ts:161](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L161)
 
 ***
 
@@ -85,4 +85,4 @@ Defined in: types/index.ts:158
 
 > **ovulationDate**: `string`
 
-Defined in: types/index.ts:162
+Defined in: [types/index.ts:165](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/types/index.ts#L165)

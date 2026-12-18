@@ -44,7 +44,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'not_configured' }, { status: 500 });
   }
 
-  setVapidDetails('mailto:noreply@luna-cycle.app', vapidPublic, vapidPrivate);
+  setVapidDetails('https://milunara.vercel.app', vapidPublic, vapidPrivate);
   const supabase = createClient(url, serviceKey, { auth: { persistSession: false } });
   const today = todayInTimeZone();
 

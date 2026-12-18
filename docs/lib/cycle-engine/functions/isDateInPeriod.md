@@ -1,14 +1,14 @@
-[**Luna Cycle — Documentación API**](../../../README.md)
+[**Lunara — Documentación API**](../../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../../README.md) / [lib/cycle-engine](../README.md) / isDateInPeriod
+[Lunara — Documentación API](../../../README.md) / [lib/cycle-engine](../README.md) / isDateInPeriod
 
 # Function: isDateInPeriod()
 
 > **isDateInPeriod**(`date`, `lastPeriodStart`, `periodLength?`, `cycleLength?`): `boolean`
 
-Defined in: lib/cycle-engine.ts:159
+Defined in: [lib/cycle-engine.ts:162](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/lib/cycle-engine.ts#L162)
 
 Check whether a given date falls within a period (bleeding) range.
 

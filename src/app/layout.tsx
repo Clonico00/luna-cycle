@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Newsreader } from 'next/font/google';
 import './globals.css';
 import { UserProvider } from '@/context/UserContext';
+import { APP_URL } from '@/lib/brand';
 import BottomNav from '@/components/BottomNav';
 import AppHeader from '@/components/AppHeader';
 import ServiceWorkerRegister from '@/components/ServiceWorkerRegister';
@@ -19,6 +20,15 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(APP_URL),
+  openGraph: {
+    type: 'website',
+    locale: 'es_ES',
+    siteName: 'Lunara',
+    title: 'Lunara — Tu ciclo, en sintonía con la luna',
+    description: 'Sigue tu ciclo con las fases de la luna. Sencilla, clara y sin ruido.',
+  },
+  twitter: { card: 'summary_large_image' },
   title: 'Lunara — Tu ciclo, en sintonía con la luna',
   description: 'Sigue tu ciclo menstrual con las fases de la luna. Sencilla, clara y sin ruido.',
   manifest: '/manifest.json',

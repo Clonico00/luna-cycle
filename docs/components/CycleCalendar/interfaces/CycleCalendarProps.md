@@ -1,12 +1,12 @@
-[**Luna Cycle — Documentación API**](../../../README.md)
+[**Lunara — Documentación API**](../../../README.md)
 
 ***
 
-[Luna Cycle — Documentación API](../../../README.md) / [components/CycleCalendar](../README.md) / CycleCalendarProps
+[Lunara — Documentación API](../../../README.md) / [components/CycleCalendar](../README.md) / CycleCalendarProps
 
 # Interface: CycleCalendarProps
 
-Defined in: components/CycleCalendar.tsx:36
+Defined in: [components/CycleCalendar.tsx:30](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/components/CycleCalendar.tsx#L30)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: components/CycleCalendar.tsx:36
 
 > **cycleLength**: `number`
 
-Defined in: components/CycleCalendar.tsx:38
+Defined in: [components/CycleCalendar.tsx:32](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/components/CycleCalendar.tsx#L32)
 
 ***
 
@@ -22,15 +22,25 @@ Defined in: components/CycleCalendar.tsx:38
 
 > **lastPeriodStart**: `string`
 
-Defined in: components/CycleCalendar.tsx:37
+Defined in: [components/CycleCalendar.tsx:31](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/components/CycleCalendar.tsx#L31)
 
 ***
 
-### onDayClick()?
+### loggedDates?
 
-> `optional` **onDayClick**: (`date`) => `void`
+> `optional` **loggedDates?**: `string`[]
 
-Defined in: components/CycleCalendar.tsx:40
+Defined in: [components/CycleCalendar.tsx:36](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/components/CycleCalendar.tsx#L36)
+
+ISO dates (`yyyy-MM-dd`) that already have a saved daily log.
+
+***
+
+### onDayClick?
+
+> `optional` **onDayClick?**: (`date`) => `void`
+
+Defined in: [components/CycleCalendar.tsx:34](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/components/CycleCalendar.tsx#L34)
 
 #### Parameters
 
@@ -44,8 +54,33 @@ Defined in: components/CycleCalendar.tsx:40
 
 ***
 
+### onMonthChange?
+
+> `optional` **onMonthChange?**: (`monthStart`, `monthEnd`) => `void`
+
+Defined in: [components/CycleCalendar.tsx:41](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/components/CycleCalendar.tsx#L41)
+
+Called on mount and whenever the visible month changes, with the first
+and last ISO date of that month. Pass a stable (memoised) callback.
+
+#### Parameters
+
+##### monthStart
+
+`string`
+
+##### monthEnd
+
+`string`
+
+#### Returns
+
+`void`
+
+***
+
 ### periodLength
 
 > **periodLength**: `number`
 
-Defined in: components/CycleCalendar.tsx:39
+Defined in: [components/CycleCalendar.tsx:33](https://github.com/Clonico00/luna-cycle/blob/8c032c9fd024324423fe34c409819ecafc2a42eb/src/components/CycleCalendar.tsx#L33)
